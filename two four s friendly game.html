@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Fours · 2027 Friendship Game</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 16px 40px;
+    color: #fff;
+    background-color: #070616;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(255, 215, 0, 0.28) 0%, transparent 35%),
+      radial-gradient(circle at 85% 15%, rgba(60, 130, 255, 0.30) 0%, transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(180, 50, 255, 0.25) 0%, transparent 45%),
+      radial-gradient(circle at 50% 45%, rgba(255, 140, 0, 0.12) 0%, transparent 50%),
+      linear-gradient(160deg, #120a2e 0%, #1b1245 35%, #0d0a22 70%, #05040f 100%);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 28% 42%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(1px 1px at 47% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 63% 28%, #cfe4ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 52%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 90% 22%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(1px 1px at 8% 68%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 38% 78%, #cfe4ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 58% 88%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 82% 76%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 92%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 8%, #cfe4ff 50%, transparent 51%);
+    opacity: 0.9;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.55; }
+    to   { opacity: 1; }
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255, 200, 60, 0.10), transparent 40%),
+      radial-gradient(circle at 70% 60%, rgba(90, 160, 255, 0.12), transparent 45%);
+    filter: blur(20px);
+    animation: floatGlow 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatGlow {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(2%, -2%) scale(1.05); }
+  }
+
+  .music-btn, .lang-selector, .top-photo, header, .steps, .page, .overlay-page, .toast {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* MUSIC CONTROLS */
+  .music-controls {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 9999;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .music-btn, .style-btn {
+    width: auto;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,215,0,0.6);
+    background: rgba(0,0,0,0.55);
+    color: #ffd700;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    transition: all 0.2s;
+  }
+  .music-btn:hover, .style-btn:hover { background: rgba(255,215,0,0.2); transform: translateY(-1px); }
+  .music-btn.playing { box-shadow: 0 0 18px rgba(255,215,0,0.55); }
+  .style-btn { color: #ffb3e6; border-color: rgba(255,150,220,0.6); }
+
+  .lang-selector {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 9999;
+    display: flex;
+    gap: 4px;
+    background: rgba(0,0,0,0.55);
+    padding: 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,215,0,0.6);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  .lang-btn {
+    width: auto;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #d0d0e8;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover { background: rgba(255,215,0,0.15); transform: none; box-shadow: none; }
+  .lang-btn.active {
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    color: #1a1a2e;
+    box-shadow: 0 2px 10px rgba(255,180,0,0.4);
+  }
+
+  .top-photo {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    height: 270px;
+    margin: 60px 0 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    background: #111;
+  }
+  .top-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+  .top-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.50) 45%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.60) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .top-photo-text {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94%;
+    text-align: center;
+    z-index: 2;
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: #ffd700;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.95), 0 0 25px rgba(255,180,0,0.75), 0 0 45px rgba(255,120,0,0.45);
+    animation: floatText 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes floatText {
+    from { transform: translateX(-50%) translateY(0); }
+    to   { transform: translateX(-50%) translateY(6px); }
+  }
+
+  header { text-align: center; margin-bottom: 14px; }
+  h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffd700, #ff6a00, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p { margin-top: 6px; color: #b8b8d0; font-size: 0.9rem; }
+
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 18px;
+    background: rgba(255,255,255,0.07);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .step-dot {
+    flex: 1;
+    min-width: 56px;
+    text-align: center;
+    padding: 7px 2px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.62rem;
+    color: #777;
+    background: rgba(0,0,0,0.25);
+    user-select: none;
+    transition: all 0.25s;
+  }
+  .step-dot.active {
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    color: #1a1a2e;
+    box-shadow: 0 4px 14px rgba(255,180,0,0.35);
+  }
+  .step-dot.done {
+    background: rgba(34,197,94,0.35);
+    color: #d7ffd7;
+    border: 1px solid #22c55e;
+  }
+
+  .page { display: none; width: 100%; max-width: 460px; }
+  .page.active { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+  }
+
+  label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: #d0d0e8; }
+  input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    outline: none;
+    font-family: inherit;
+  }
+  input:focus, textarea:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 0 3px rgba(255,215,0,0.15);
+  }
+  textarea { resize: vertical; min-height: 95px; }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    color: #1a1a2e;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,180,0,0.4); }
+  button:active { transform: translateY(0); }
+  .btn-secondary { background: rgba(255,255,255,0.14); color: #fff; }
+  .btn-secondary:hover { box-shadow: 0 6px 20px rgba(255,255,255,0.15); }
+  .btn-danger { background: linear-gradient(90deg, #ef4444, #b91c1c); color: #fff; }
+  .btn-danger:hover { box-shadow: 0 6px 20px rgba(239,68,68,0.45); }
+
+  .hidden-input { display: none; }
+
+  .pic-source-buttons { display: flex; gap: 8px; margin-bottom: 14px; }
+  .pic-source-buttons button { flex: 1; padding: 12px 8px; font-size: 0.85rem; }
+
+  .result {
+    margin-top: 20px;
+    background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,106,0,0.12));
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 16px;
+    padding: 24px;
+    display: none;
+    text-align: center;
+  }
+  .result.show { display: block; animation: fadeIn 0.4s ease; }
+  .result .to { font-size: 0.9rem; color: #ffd700; margin-bottom: 10px; }
+  .result .name { font-size: 1.55rem; font-weight: 700; margin-bottom: 12px; }
+  .result .wish { font-size: 1.02rem; line-height: 1.7; color: #f0f0ff; margin-bottom: 16px; white-space: pre-wrap; }
+  .result .footer { font-size: 0.8rem; color: #b8b8d0; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; }
+
+  .actions { display: flex; gap: 10px; margin-top: 14px; }
+  .actions button { flex: 1; font-size: 0.9rem; padding: 12px; }
+
+  .overlay-page {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    z-index: 60;
+    overflow: hidden;
+  }
+  .overlay-page.show { display: flex; animation: fadeIn 0.5s ease; }
+
+  .overlay-card {
+    position: relative;
+    z-index: 3;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,215,0,0.6);
+    border-radius: 20px;
+    padding: 34px 24px;
+    max-width: 460px;
+    width: 100%;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+  }
+  .overlay-card h2 {
+    font-size: 1.75rem;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .overlay-card p {
+    color: #e0e0f5;
+    line-height: 1.7;
+    font-size: 0.98rem;
+    margin-bottom: 22px;
+  }
+  .overlay-card .highlight { color: #ffd700; font-weight: 700; }
+
+  .big-emoji {
+    font-size: 3.2rem;
+    margin-bottom: 10px;
+    animation: bounce 1s infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+  }
+
+  #congratsPage { background: radial-gradient(circle at top, #302b63, #0f0c29 70%); z-index: 50; }
+  #quizScoreScreen { background: radial-gradient(circle at center, #1b1642 0%, #0a081a 100%); z-index: 60; }
+
+  .score-badge {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 8px 0;
+  }
+  .score-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffd700, #ff6a00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .score-msg { color: #e0e0f5; margin-bottom: 20px; line-height: 1.6; }
+
+  #quizZeroBoom {
+    background: radial-gradient(circle at center, #7f1d1d 0%, #1a0505 100%);
+    z-index: 65;
+  }
+  #quizZeroBoom.show { animation: shake 0.5s ease, fadeIn 0.4s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+  }
+  #quizZeroBoom .overlay-card {
+    background: rgba(0,0,0,0.7);
+    border: 3px solid #ef4444;
+    box-shadow: 0 0 70px rgba(239,68,68,0.8);
+  }
+  #quizZeroBoom h2 {
+    color: #ff4d4d;
+    -webkit-text-fill-color: #ff4d4d;
+    text-shadow: 0 0 20px rgba(239,68,68,0.9);
+  }
+  #quizZeroBoom p { color: #ffe0e0; }
+
+  #boomOverlay {
+    background: radial-gradient(circle at center, #7f1d1d 0%, #1a0505 100%);
+    z-index: 90;
+  }
+  #boomOverlay.show { animation: shake 0.5s ease, fadeIn 0.4s ease; }
+  #boomOverlay .overlay-card {
+    background: rgba(0,0,0,0.65);
+    border: 3px solid #ef4444;
+    box-shadow: 0 0 60px rgba(239,68,68,0.7);
+  }
+  #boomOverlay h2 { color: #ff4d4d; -webkit-text-fill-color: #ff4d4d; text-shadow: 0 0 20px rgba(239,68,68,0.8); }
+  #boomOverlay p { color: #ffe0e0; }
+
+  #finalPage {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(120, 255, 150, 0.45) 0%, transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(20, 180, 80, 0.45) 0%, transparent 50%),
+      radial-gradient(circle at 90% 85%, rgba(40, 220, 100, 0.45) 0%, transparent 50%),
+      linear-gradient(180deg, #052e16 0%, #064e26 40%, #0b7a3a 70%, #021a0c 100%);
+    z-index: 80;
+  }
+  #finalPage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-conic-gradient(
+        from 0deg at 50% 120%,
+        rgba(120, 255, 160, 0.10) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+    pointer-events: none;
+    z-index: 1;
+    animation: spinRays 30s linear infinite;
+  }
+  @keyframes spinRays {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  #finalPage .overlay-card {
+    border-color: #22c55e;
+    background: rgba(4, 30, 12, 0.78);
+    box-shadow: 0 0 70px rgba(34, 197, 94, 0.55);
+  }
+  #finalPage h2 {
+    background: linear-gradient(90deg, #c8ffd6, #22c55e, #7dff9a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  #finalPage p { color: #d8ffe4; }
+  #finalPage .exit-note { font-size: 0.82rem; color: #b8f0c8; margin-top: 12px; line-height: 1.5; }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .quiz-progress { font-size: 0.85rem; color: #ffd700; font-weight: 600; }
+  .sound-toggle {
+    width: auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,215,0,0.5);
+    background: rgba(0,0,0,0.35);
+    color: #ffd700;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sound-toggle:hover { background: rgba(255,215,0,0.15); box-shadow: none; transform: none; }
+
+  .quiz-timer-wrap {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .quiz-timer-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #22c55e, #ffd700, #ef4444);
+    transition: width 0.3s linear;
+    border-radius: 999px;
+  }
+  .quiz-timer-bar.danger { background: linear-gradient(90deg, #ef4444, #ff4d4d); }
+
+  .quiz-timer-text {
+    font-size: 0.82rem;
+    color: #ff8080;
+    font-weight: 700;
+    text-align: right;
+    margin-bottom: 8px;
+  }
+
+  .quiz-question { font-size: 1.15rem; font-weight: 700; line-height: 1.5; margin-bottom: 18px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.3);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quiz-option:hover { border-color: #ffd700; background: rgba(255,215,0,0.1); transform: translateX(4px); box-shadow: none; }
+  .quiz-option.correct { background: rgba(34, 197, 94, 0.28); border-color: #22c55e; }
+  .quiz-option.wrong { background: rgba(239, 68, 68, 0.28); border-color: #ef4444; }
+  .quiz-option:disabled { cursor: default; transform: none; }
+  .quiz-feedback { margin-top: 14px; text-align: center; font-weight: 600; min-height: 22px; color: #ffd700; }
+
+  .pic-preview {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    border-radius: 14px;
+    border: 2px dashed rgba(255,215,0,0.5);
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b8b8d0;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 12px;
+    overflow: hidden;
+    touch-action: none;
+    padding: 10px;
+  }
+  .pic-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: grab;
+    user-select: none;
+  }
+  .pic-preview img:active { cursor: grabbing; }
+  .pic-preview.has-image { border-style: solid; border-color: #ffd700; padding: 0; }
+
+  .pic-controls {
+    display: none;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pic-controls.show { display: flex; }
+  .pic-controls button {
+    flex: 1;
+    min-width: 84px;
+    padding: 9px 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border-radius: 9px;
+  }
+  .pic-tip {
+    display: none;
+    font-size: 0.76rem;
+    color: #d0d0e8;
+    text-align: center;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .pic-tip.show { display: block; }
+
+  .good-words-card {
+    display: none;
+    margin-top: 20px;
+    background: linear-gradient(135deg, rgba(255,215,0,0.14), rgba(255,106,0,0.14));
+    border: 1px solid rgba(255,215,0,0.5);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .good-words-card.show { display: block; animation: fadeIn 0.4s ease; }
+  .good-words-card .gw-title { font-size: 0.9rem; color: #ffd700; margin-bottom: 8px; }
+  .good-words-card .gw-name { font-size: 1.45rem; font-weight: 700; margin-bottom: 12px; }
+  .good-words-card .gw-text { font-size: 1.02rem; line-height: 1.75; color: #f0f0ff; white-space: pre-wrap; margin-bottom: 14px; }
+  .good-words-card .gw-footer { font-size: 0.8rem; color: #b8b8d0; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; }
+
+  .summary-box {
+    text-align: left;
+    background: rgba(0,0,0,0.32);
+    border: 1px solid rgba(255,215,0,0.35);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .summary-row {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-label {
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+  .summary-value { color: #f0f0ff; }
+  .summary-pic {
+    width: 100%;
+    height: 160px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+    border: 1px solid rgba(255,215,0,0.4);
+  }
+  .summary-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .shot-card {
+    background: linear-gradient(160deg, #1f1642 0%, #0f0c29 60%, #241a4a 100%);
+    border: 2px solid #ffd700;
+    border-radius: 16px;
+    padding: 14px;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 25px rgba(255,215,0,0.25);
+    text-align: center;
+  }
+  .shot-card .shot-brand {
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+    color: #ffd700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .shot-card .shot-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .shot-card .shot-pic {
+    position: relative;
+    width: 100%;
+    height: 110px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,215,0,0.5);
+    margin-bottom: 10px;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b8b8d0;
+    font-size: 0.75rem;
+  }
+  .shot-card .shot-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot-card .shot-line {
+    font-size: 0.74rem;
+    color: #e8e8ff;
+    line-height: 1.45;
+    margin-bottom: 6px;
+    text-align: left;
+    background: rgba(0,0,0,0.28);
+    border-radius: 8px;
+    padding: 6px 8px;
+  }
+  .shot-card .shot-line strong { color: #ffd700; }
+  .shot-card .shot-score {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #ffd700;
+    margin: 6px 0;
+  }
+  .shot-card .shot-footer {
+    font-size: 0.66rem;
+    color: #b8b8d0;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 6px;
+    margin-top: 6px;
+  }
+
+  .shot-tip {
+    font-size: 0.8rem;
+    color: #d0d0e8;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 16px;
+    top: -20px;
+    opacity: 0.9;
+    animation: fall linear infinite;
+    z-index: 1;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(720deg); }
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #22c55e;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* PAGE COLOR THEMES */
+
+  #wishPage .card {
+    background: linear-gradient(135deg, rgba(255,215,0,0.22), rgba(255,180,0,0.14));
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 40px rgba(255,215,0,0.35);
+  }
+  #wishPage label { color: #ffe97a; }
+  #wishPage input, #wishPage textarea { border-color: rgba(255,215,0,0.6); }
+  #wishPage input:focus, #wishPage textarea:focus { border-color: #ffd700; box-shadow: 0 0 0 3px rgba(255,215,0,0.25); }
+  #wishPage .result { background: linear-gradient(135deg, rgba(255,215,0,0.20), rgba(255,180,0,0.10)); border-color: #ffd700; }
+  #wishPage .result .name { color: #ffd700; }
+
+  #gamePage .card {
+    background: linear-gradient(135deg, rgba(239,68,68,0.22), rgba(185,28,28,0.16));
+    border: 2px solid #ef4444;
+    box-shadow: 0 0 40px rgba(239,68,68,0.35);
+  }
+  #gamePage .quiz-progress { color: #ff8080; }
+  #gamePage .quiz-question { color: #ffd0d0; }
+  #gamePage .quiz-option { border-color: rgba(239,68,68,0.55); background: rgba(60,0,0,0.35); }
+  #gamePage .quiz-option:hover { border-color: #ff8080; background: rgba(239,68,68,0.18); }
+  #gamePage .quiz-feedback { color: #ff8080; }
+  #gamePage .sound-toggle { border-color: #ef4444; color: #ff8080; }
+
+  #picPage .card {
+    background: linear-gradient(135deg, rgba(60,130,255,0.22), rgba(30,80,200,0.16));
+    border: 2px solid #3c82ff;
+    box-shadow: 0 0 40px rgba(60,130,255,0.35);
+  }
+  #picPage label { color: #a9c9ff; }
+  #picPage input, #picPage textarea { border-color: rgba(60,130,255,0.6); }
+  #picPage input:focus, #picPage textarea:focus { border-color: #3c82ff; box-shadow: 0 0 0 3px rgba(60,130,255,0.25); }
+  #picPage .pic-preview { border-color: rgba(60,130,255,0.7); }
+  #picPage .pic-preview.has-image { border-color: #3c82ff; }
+  #picPage .good-words-card { background: linear-gradient(135deg, rgba(60,130,255,0.20), rgba(30,80,200,0.12)); border-color: #3c82ff; }
+  #picPage .good-words-card .gw-title, #picPage .good-words-card .gw-name { color: #a9c9ff; }
+  #picPage .pic-tip { color: #a9c9ff; }
+
+  #resultPage .card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.20), rgba(220,220,220,0.10));
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 40px rgba(255,255,255,0.30);
+  }
+  #resultPage h2 {
+    background: linear-gradient(90deg, #ffffff, #e0e0e0, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  #resultPage .summary-value { color: #ffffff; }
+  #resultPage .summary-box { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.6); }
+  #resultPage .summary-label { color: #ffffff; }
+  #resultPage .summary-row { border-bottom-color: rgba(255,255,255,0.25); }
+  #resultPage .merged-thanks {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+    text-align: center;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    color: #ffffff;
+  }
+  #resultPage .merged-thanks .thanks-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+
+  #shotPage .card {
+    background: linear-gradient(135deg, rgba(255,140,0,0.22), rgba(200,90,0,0.16));
+    border: 2px solid #ff8c00;
+    box-shadow: 0 0 40px rgba(255,140,0,0.38);
+  }
+  #shotPage h2 {
+    background: linear-gradient(90deg, #ffb347, #ff8c00, #ffb347);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  #shotPage .shot-tip { color: #ffc98a; }
+  #shotPage .shot-card {
+    border-color: #ff8c00;
+    background: linear-gradient(160deg, #2b1400 0%, #0f0c29 60%, #3a1a00 100%);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 30px rgba(255,140,0,0.35);
+  }
+
+  #finalFlowPage .card {
+    background: linear-gradient(135deg, rgba(34,197,94,0.22), rgba(20,120,60,0.16));
+    border: 2px solid #22c55e;
+    box-shadow: 0 0 40px rgba(34,197,94,0.35);
+  }
+  #finalFlowPage h2 {
+    background: linear-gradient(90deg, #7dff9a, #22c55e, #7dff9a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  #finalFlowPage p { color: #c8ffd6; }
+  #finalFlowPage .exit-note { color: #b8f0c8; font-size: 0.85rem; margin-top: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="lang-selector" id="langSelector">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="rw">RW</button>
+  <button class="lang-btn" data-lang="fr">FR</button>
+</div>
+
+<!-- MUSIC CONTROLS: ON/OFF + STYLE SWITCH -->
+<div class="music-controls">
+  <button class="style-btn" id="styleBtn" title="Switch music style">🎹 Style: Amapiano Christmas</button>
+  <button class="music-btn playing" id="musicBtn" title="Background music">🎵 Music ON</button>
+</div>
+
+<div class="top-photo">
+  <img src="bg.jpg" alt="Two Fours 2027">
+  <div class="top-photo-text" id="topPhotoText">
+    LET SEE THAT YOU ARE THE REALLY FRDS 😉🤔🤞👌
+  </div>
+</div>
+
+<header>
+  <h1>TWO FOURS</h1>
+  <p id="headerSub">2027 Friendship Game · 6 Steps</p>
+</header>
+
+<div class="steps">
+  <div class="step-dot active" id="dot1">1. Wish</div>
+  <div class="step-dot" id="dot2">2. Quiz</div>
+  <div class="step-dot" id="dot3">3. Pic</div>
+  <div class="step-dot" id="dot4">4. Results+Thanks</div>
+  <div class="step-dot" id="dot5">5. Shot</div>
+  <div class="step-dot" id="dot6">6. Celebrate+Exit</div>
+</div>
+
+<!-- STEP 1: WISH -->
+<div class="page active" id="wishPage">
+  <div class="card">
+    <label for="friendName" id="wishFriendLabel">Friend's name</label>
+    <input id="friendName" type="text" placeholder="e.g. Amara" maxlength="40">
+    <label for="wishText" id="wishTextLabel">Your New Year wish</label>
+    <textarea id="wishText" placeholder="e.g. Happy New Year 2027! May this year bring you joy, health and success."></textarea>
+    <button id="makeWishBtn">Make My Wish ✨</button>
+  </div>
+  <div class="result" id="result">
+    <div class="to" id="wishTo">A New Year wish for</div>
+    <div class="name" id="resultName"></div>
+    <div class="wish" id="resultWish"></div>
+    <div class="footer" id="wishFooter">Two Fours · Happy New Year 2027 🎉</div>
+    <div class="actions">
+      <button id="copyBtn">Copy Wish 📋</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2: QUIZ -->
+<div class="page" id="gamePage">
+  <div class="card" id="quizCard">
+    <div class="quiz-header">
+      <div class="quiz-progress" id="quizProgress">Question 1 of 5</div>
+      <button class="sound-toggle" id="soundToggle" title="Toggle quiz sound">🔊 SFX ON</button>
+    </div>
+    <div class="quiz-timer-text" id="quizTimerText">⏱️ 20s</div>
+    <div class="quiz-timer-wrap">
+      <div class="quiz-timer-bar" id="quizTimerBar"></div>
+    </div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  </div>
+</div>
+
+<!-- STEP 3: PIC -->
+<div class="page" id="picPage">
+  <div class="card">
+    <label for="picFriendName" id="picFriendLabel">Friend's name</label>
+    <input id="picFriendName" type="text" placeholder="e.g. Amara" maxlength="40">
+
+    <label id="picTitleLabel">📸 PUT YOUR FAVORITE PIC WITH YOUR FRIEND</label>
+    <div class="pic-source-buttons">
+      <button id="chooseLibraryBtn" class="btn-secondary">📱 Choose from Library</button>
+      <button id="takePhotoBtn" class="btn-secondary">📷 Take a Photo</button>
+    </div>
+
+    <input id="libraryInput" class="hidden-input" type="file" accept="image/*">
+    <input id="cameraInput" class="hidden-input" type="file" accept="image/*" capture="environment">
+
+    <div class="pic-preview" id="picPreview">Put your favorite pic with your friend here 📸</div>
+
+    <div class="pic-controls" id="picControls">
+      <button id="picLeftBtn">⬅️ Left</button>
+      <button id="picRightBtn">➡️ Right</button>
+      <button id="picUpBtn">⬆️ Up</button>
+      <button id="picDownBtn">⬇️ Down</button>
+      <button id="picCenterBtn" class="btn-secondary">🎯 Center</button>
+    </div>
+    <div class="pic-tip" id="picTip">Drag your pic with your friend or use the buttons to move it where you want 👆</div>
+
+    <label for="goodWordsText" id="goodWordsLabel">Good words for your friend</label>
+    <textarea id="goodWordsText" placeholder="e.g. You are an amazing friend. May 2027 bring you happiness, peace and everything you dream of!"></textarea>
+    <button id="showGoodWordsBtn">Show Pic & Good Words 💛</button>
+  </div>
+  <div class="good-words-card" id="goodWordsCard">
+    <div class="gw-title" id="gwTitle">Your favorite pic with your friend</div>
+    <div class="gw-name" id="gwName"></div>
+    <div class="pic-preview has-image" id="gwPicBox" style="margin-bottom:14px;"></div>
+    <div class="gw-text" id="gwText"></div>
+    <div class="gw-footer" id="gwFooter">Two Fours · Happy New Year 2027 🎉</div>
+    <div class="actions">
+      <button id="goToResultsBtn">Next: Results + Thank You ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4: MERGED RESULTS + THANK YOU -->
+<div class="page" id="resultPage">
+  <div class="card">
+    <div class="merged-thanks">
+      <div class="thanks-title" id="thanksTitle">🙏 Thank You!</div>
+      <span id="thanksMsg">Thank you for playing Two Fours and spreading love and friendship for 2027! 🎆</span><br>
+      <span style="font-size:0.85rem;opacity:0.9;" id="thanksMsg2">Two Fours would like to greet and congratulate you! 🎉</span>
+    </div>
+
+    <h2 style="text-align:center; font-size:1.5rem; margin-bottom:16px;" id="finalResultsTitle">Your Final Results 🏆</h2>
+    <div class="summary-box" id="summaryBox"></div>
+    <button id="generateResultsBtn">Show My Results & Congratulations 🎉</button>
+  </div>
+</div>
+
+<!-- STEP 5: SCREENSHOT -->
+<div class="page" id="shotPage">
+  <div class="card">
+    <h2 style="text-align:center; font-size:1.4rem; margin-bottom:14px;" id="shotTitle">📸 Screenshot & Show Your Friend</h2>
+    <div class="shot-card" id="shotCard">
+      <div class="shot-brand" id="shotBrand">TWO FOURS</div>
+      <div class="shot-title">Happy New Year 2027 🎉</div>
+      <div class="shot-pic" id="shotPic">No pic with friend</div>
+      <div class="shot-line" id="shotWishLine"></div>
+      <div class="shot-score" id="shotScoreLine"></div>
+      <div class="shot-line" id="shotWordsLine"></div>
+      <div class="shot-footer">Made with Two Fours · 2027</div>
+    </div>
+    <div class="shot-tip" id="shotTip">Take a screenshot of the card above 📱 and send it to your friend!</div>
+    <button id="goToFinalStepBtn">Next: Celebrate + Exit 🎊</button>
+  </div>
+</div>
+
+<!-- STEP 6: MERGED CELEBRATION + EXIT -->
+<div class="page" id="finalFlowPage">
+  <div class="card" style="text-align:center;">
+    <div style="font-size:3rem; margin-bottom:10px;">🎊🚪</div>
+    <h2 style="font-size:1.6rem; margin-bottom:12px;" id="finalFlowTitle">Celebrate + Exit!</h2>
+    <p style="line-height:1.7; margin-bottom:20px;" id="finalFlowText">
+      Two Fours celebrates you and your friend! 🎉<br>
+      Open the big Celebration + Exit screen with fireworks and its own green background.
+    </p>
+    <button id="openFinalOverlayBtn">Open Celebration + Exit 🎊</button>
+    <div class="exit-note" id="finalFlowNote">
+      You have completed all 6 steps of the Two Fours 2027 Friendship Game.
+    </div>
+  </div>
+</div>
+
+<!-- WISH CONGRATS OVERLAY -->
+<div class="overlay-page" id="congratsPage">
+  <div class="overlay-card">
+    <div class="big-emoji">🎉</div>
+    <h2 id="congratsTitle">Congratulations!</h2>
+    <p id="congratsMsgText">
+      Your New Year wish for <span class="highlight" id="congratsName"></span> has been created successfully!<br>
+      Now, let's play the <strong>Friendship Quiz</strong>! 🎮
+    </p>
+    <div class="actions">
+      <button id="goToQuizBtn">Go to Quiz ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ FIREWORKS OVERLAY -->
+<div class="overlay-page" id="quizScoreScreen">
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="overlay-card">
+    <div class="big-emoji" id="scoreEmoji">🎆</div>
+    <div class="score-title" id="scoreTitle">Congratulations!</div>
+    <div class="score-badge" id="finalScore">0 / 5</div>
+    <div class="score-msg" id="scoreMsg"></div>
+    <div class="actions">
+      <button id="goToPicBtn">Next: Choose Picture ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ 0/5 BOOM SCREEN -->
+<div class="overlay-page" id="quizZeroBoom">
+  <div class="overlay-card">
+    <div class="big-emoji">💥🤣🙆</div>
+    <h2>BOOM HIM/HER! 🤣🤣🙆</h2>
+    <div class="score-badge" style="color:#ff4d4d;-webkit-text-fill-color:#ff4d4d;">0 / 5</div>
+    <p>
+      <strong>BOOM!</strong> You got 0 out of 5!<br>
+      Two Fours says: try again and be a better friend in 2027! 🤣🎉
+    </p>
+    <div class="actions">
+      <button id="zeroTryAgainBtn">Try Quiz Again 🔄</button>
+      <button id="zeroGoToPicBtn" class="btn-secondary">Next: Choose Picture ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOM OVERLAY -->
+<div class="overlay-page" id="boomOverlay">
+  <div class="overlay-card">
+    <div class="big-emoji">💥🤣</div>
+    <h2>BOOM HER! 🤣🤣🙆</h2>
+    <p>
+      Oh no! You didn't pass the friendship quiz...<br>
+      <strong>BOOM!</strong> Two Fours says: try again and be a better friend in 2027! 🤣🎉
+    </p>
+    <div class="actions">
+      <button id="tryQuizAgainBtn">Start Quiz Again 🔄</button>
+      <button id="goToShotBtn" class="btn-secondary">Go to Screenshot Card 📸</button>
+    </div>
+  </div>
+</div>
+
+<!-- MERGED CELEBRATION + EXIT OVERLAY -->
+<div class="overlay-page" id="finalPage">
+  <canvas id="celebrationCanvas"></canvas>
+  <div class="overlay-card">
+    <div class="big-emoji">🎊🎆🚪</div>
+    <h2 id="finalCelebrateTitle">Two Fours Celebrates You!</h2>
+    <p id="finalCelebrateMsg">
+      <span class="highlight">Congratulations!</span> You completed all 6 steps and spread love and friendship for <strong>2027</strong>! 🎉<br><br>
+      This is also the end of the game — thank you for playing!<br>
+      You can safely close this game now, or start again.
+    </p>
+    <div class="actions">
+      <button id="restartBtn">Start Again 🔄</button>
+      <button id="leaveBtn" class="btn-danger">Close Game 🚪</button>
+    </div>
+    <div class="exit-note" id="finalExitNote">
+      Tip: The <strong>Close Game</strong> button closes the tab — if your browser blocks it, simply close this window manually.
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+  /* ================= AUDIO ENGINE ================= */
+  let audioCtx = null;
+  let sfxEnabled = true;
+
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, startTime, duration, type = 'sine', volume = 0.22) {
+    if (!sfxEnabled) return;
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + startTime);
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime + startTime);
+    gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + startTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + startTime);
+    osc.stop(ctx.currentTime + startTime + duration + 0.05);
+  }
+
+  function playTypeSound() {
+    if (!sfxEnabled) return;
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    const baseFreq = 520 + Math.random() * 280;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(baseFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.5, now + 0.035);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.09, now + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.06);
+  }
+
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.type !== 'file') {
+      playTypeSound();
+    }
+  });
+
+  function playButtonSound() {
+    playTone(880, 0, 0.07, 'square', 0.14);
+    playTone(1320, 0.05, 0.09, 'sine', 0.12);
+  }
+
+  function playCorrectSound() {
+    playTone(659.25, 0, 0.12, 'sine', 0.24);
+    playTone(783.99, 0.10, 0.14, 'sine', 0.24);
+    playTone(1046.50, 0.20, 0.22, 'sine', 0.26);
+  }
+  function playWrongSound() {
+    playTone(233.08, 0, 0.16, 'sawtooth', 0.20);
+    playTone(155.56, 0.14, 0.28, 'sawtooth', 0.20);
+  }
+
+  function playCelebrationSound() {
+    if (!sfxEnabled) return;
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+
+    const fanfare = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+    fanfare.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, now + i * 0.13);
+      gain.gain.setValueAtTime(0.0001, now + i * 0.13);
+      gain.gain.exponentialRampToValueAtTime(0.10, now + i * 0.13 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.13 + 0.30);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.13);
+      osc.stop(now + i * 0.13 + 0.35);
+    });
+
+    const clapCount = 28;
+    for (let i = 0; i < clapCount; i++) {
+      const delay = 0.55 + Math.random() * 2.0;
+      const duration = 0.03 + Math.random() * 0.04;
+      const bufferSize = ctx.sampleRate * duration;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let s = 0; s < bufferSize; s++) {
+        data[s] = (Math.random() * 2 - 1) * Math.pow(1 - s / bufferSize, 2);
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1200 + Math.random() * 1800;
+      filter.Q.value = 0.8;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.10 + Math.random() * 0.08, now + delay);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now + delay);
+      noise.stop(now + delay + duration + 0.02);
+    }
+
+    for (let i = 0; i < 6; i++) {
+      const delay = 1.1 + i * 0.18;
+      const freq = 1568 + Math.random() * 1200;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + delay);
+      gain.gain.setValueAtTime(0.0001, now + delay);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + delay + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + delay);
+      osc.stop(now + delay + 0.35);
+    }
+  }
+
+  function playWinSound() {
+    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+    notes.forEach((n, i) => playTone(n, i * 0.12, 0.32, 'triangle', 0.24));
+    playTone(1568.00, 0.65, 0.55, 'sine', 0.22);
+  }
+
+  function playBoomSound() {
+    playTone(180, 0, 0.25, 'sawtooth', 0.25);
+    playTone(120, 0.18, 0.4, 'square', 0.22);
+    playTone(80, 0.4, 0.6, 'sawtooth', 0.2);
+  }
+
+  function playNoisySound() {
+    if (!sfxEnabled) return;
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+
+    const duration = 2.6;
+    const bufferSize = ctx.sampleRate * duration;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 0.8);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1400;
+    filter.Q.value = 0.7;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.13, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + duration);
+
+    for (let i = 0; i < 10; i++) {
+      const delay = Math.random() * 2.0;
+      const freq = 220 + Math.random() * 500;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, now + delay);
+      g.gain.setValueAtTime(0.0001, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.09, now + delay + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.25);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now + delay);
+      osc.stop(now + delay + 0.3);
+    }
+
+    for (let i = 0; i < 6; i++) {
+      const delay = 0.4 + Math.random() * 1.8;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1200 + Math.random() * 1800, now + delay);
+      g.gain.setValueAtTime(0.0001, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.06, now + delay + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.28);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now + delay);
+      osc.stop(now + delay + 0.32);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn) playButtonSound();
+  });
+
+  /* ================= MUSIC ENGINE WITH 2 STYLES ================= */
+  let musicOn = true;
+  let musicTimer = null;
+  let currentMusicKey = null;
+  let currentMusicStyle = 'amapiano'; // 'amapiano' or 'lovestory'
+  let musicStep = 0;
+
+  /* ---- STYLE 1: AMAPIANO CHRISTMAS ---- */
+  const amapianoPatterns = {
+    wish: {
+      tempo: 320,
+      melody: [
+        [659.25, 329.63], [783.99, 329.63], [880.00, 440.00], [783.99, 329.63],
+        [659.25, 329.63], [587.33, 293.66], [659.25, 329.63], [783.99, 392.00]
+      ]
+    },
+    quiz: {
+      tempo: 300,
+      melody: [
+        [783.99, 392.00], [987.77, 392.00], [880.00, 440.00], [783.99, 392.00],
+        [698.46, 349.23], [783.99, 392.00], [880.00, 440.00], [987.77, 392.00]
+      ]
+    },
+    pic: {
+      tempo: 330,
+      melody: [
+        [587.33, 293.66], [698.46, 293.66], [783.99, 392.00], [698.46, 293.66],
+        [659.25, 329.63], [587.33, 293.66], [523.25, 261.63], [587.33, 293.66]
+      ]
+    },
+    thanks: {
+      tempo: 310,
+      melody: [
+        [659.25, 329.63], [783.99, 392.00], [880.00, 440.00], [783.99, 392.00],
+        [659.25, 329.63], [587.33, 293.66], [523.25, 261.63], [659.25, 329.63]
+      ]
+    },
+    shot: {
+      tempo: 290,
+      melody: [
+        [880.00, 440.00], [1046.50, 440.00], [1174.66, 587.33], [1046.50, 440.00],
+        [987.77, 493.88], [880.00, 440.00], [783.99, 392.00], [880.00, 440.00]
+      ]
+    },
+    celebrate: {
+      tempo: 280,
+      melody: [
+        [783.99, 392.00], [987.77, 392.00], [1046.50, 523.25], [1174.66, 587.33],
+        [1046.50, 523.25], [987.77, 392.00], [880.00, 440.00], [783.99, 392.00]
+      ]
+    }
+  };
+
+  function playLogDrum(time, freq) {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, time);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.6, time + 0.12);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(0.13, time + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.18);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.22);
+  }
+
+  function playSoftBell(freq, time) {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, time);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(0.11, time + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.55);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.6);
+
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(freq * 2, time);
+    gain2.gain.setValueAtTime(0.0001, time);
+    gain2.gain.exponentialRampToValueAtTime(0.04, time + 0.01);
+    gain2.gain.exponentialRampToValueAtTime(0.0001, time + 0.35);
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+    osc2.start(time);
+    osc2.stop(time + 0.4);
+  }
+
+  function playShaker(time) {
+    const ctx = getAudioCtx();
+    const duration = 0.045;
+    const bufferSize = ctx.sampleRate * duration;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 4000;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.04, time);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(time);
+    noise.stop(time + duration + 0.01);
+  }
+
+  /* ---- STYLE 2: LOVE STORY STYLE (soft emotional piano + strings) ---- */
+  const loveStoryPatterns = {
+    wish: {
+      tempo: 620,
+      melody: [
+        [392.00, 196.00], [440.00, 220.00], [493.88, 246.94], [523.25, 261.63],
+        [493.88, 246.94], [440.00, 220.00], [392.00, 196.00], [349.23, 174.61]
+      ]
+    },
+    quiz: {
+      tempo: 560,
+      melody: [
+        [440.00, 220.00], [523.25, 261.63], [587.33, 293.66], [523.25, 261.63],
+        [493.88, 246.94], [440.00, 220.00], [392.00, 196.00], [440.00, 220.00]
+      ]
+    },
+    pic: {
+      tempo: 640,
+      melody: [
+        [349.23, 174.61], [392.00, 196.00], [440.00, 220.00], [493.88, 246.94],
+        [440.00, 220.00], [392.00, 196.00], [349.23, 174.61], [329.63, 164.81]
+      ]
+    },
+    thanks: {
+      tempo: 600,
+      melody: [
+        [392.00, 196.00], [493.88, 246.94], [523.25, 261.63], [493.88, 246.94],
+        [440.00, 220.00], [392.00, 196.00], [349.23, 174.61], [392.00, 196.00]
+      ]
+    },
+    shot: {
+      tempo: 560,
+      melody: [
+        [523.25, 261.63], [587.33, 293.66], [659.25, 329.63], [587.33, 293.66],
+        [523.25, 261.63], [493.88, 246.94], [440.00, 220.00], [523.25, 261.63]
+      ]
+    },
+    celebrate: {
+      tempo: 540,
+      melody: [
+        [523.25, 261.63], [659.25, 329.63], [783.99, 392.00], [659.25, 329.63],
+        [587.33, 293.66], [523.25, 261.63], [493.88, 246.94], [523.25, 261.63]
+      ]
+    }
+  };
+
+  function playPianoNote(freq, time) {
+    const ctx = getAudioCtx();
+    // soft piano-like tone
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, time);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(0.14, time + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 1.2);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 1.25);
+
+    // soft string pad
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(freq / 2, time);
+    gain2.gain.setValueAtTime(0.0001, time);
+    gain2.gain.exponentialRampToValueAtTime(0.07, time + 0.15);
+    gain2.gain.exponentialRampToValueAtTime(0.0001, time + 1.4);
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+    osc2.start(time);
+    osc2.stop(time + 1.45);
+  }
+
+  function playLoveStoryNote(freq, bassFreq) {
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+
+    playPianoNote(freq, now);
+
+    // deep soft bass
+    const bass = ctx.createOscillator();
+    const gBass = ctx.createGain();
+    bass.type = 'sine';
+    bass.frequency.setValueAtTime(bassFreq, now);
+    gBass.gain.setValueAtTime(0.0001, now);
+    gBass.gain.exponentialRampToValueAtTime(0.08, now + 0.1);
+    gBass.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+    bass.connect(gBass);
+    gBass.connect(ctx.destination);
+    bass.start(now);
+    bass.stop(now + 1.15);
+
+    // dreamy high shimmer every 4th step
+    if (musicStep % 4 === 0) {
+      const shimmer = ctx.createOscillator();
+      const gSh = ctx.createGain();
+      shimmer.type = 'sine';
+      shimmer.frequency.setValueAtTime(freq * 2, now);
+      gSh.gain.setValueAtTime(0.0001, now);
+      gSh.gain.exponentialRampToValueAtTime(0.05, now + 0.08);
+      gSh.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      shimmer.connect(gSh);
+      gSh.connect(ctx.destination);
+      shimmer.start(now);
+      shimmer.stop(now + 0.95);
+    }
+  }
+
+  /* ---- START MUSIC FOR CURRENT PAGE + CURRENT STYLE ---- */
+  function startMusicForPage(pageKey) {
+    if (currentMusicKey === pageKey && musicTimer) return;
+    currentMusicKey = pageKey;
+    musicStep = 0;
+    clearInterval(musicTimer);
+    musicTimer = null;
+
+    if (!musicOn) return;
+    getAudioCtx();
+
+    if (currentMusicStyle === 'amapiano') {
+      const pattern = amapianoPatterns[pageKey] || amapianoPatterns.wish;
+      musicTimer = setInterval(() => {
+        if (!musicOn) return;
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const [bellFreq, logFreq] = pattern.melody[musicStep % pattern.melody.length];
+
+        playSoftBell(bellFreq, now);
+        if (musicStep % 2 === 0) playLogDrum(now, logFreq);
+        else playLogDrum(now + 0.15, logFreq * 0.85);
+        playShaker(now + 0.08);
+        musicStep++;
+      }, pattern.tempo);
+    } else {
+      const pattern = loveStoryPatterns[pageKey] || loveStoryPatterns.wish;
+      musicTimer = setInterval(() => {
+        if (!musicOn) return;
+        const [freq, bass] = pattern.melody[musicStep % pattern.melody.length];
+        playLoveStoryNote(freq, bass);
+        musicStep++;
+      }, pattern.tempo);
+    }
+  }
+
+  function stopMusic() {
+    musicOn = false;
+    clearInterval(musicTimer);
+    musicTimer = null;
+    musicBtn.textContent = '🎵 Music OFF';
+    musicBtn.classList.remove('playing');
+  }
+
+  function resumeMusic() {
+    musicOn = true;
+    getAudioCtx();
+    musicBtn.textContent = '🎵 Music ON';
+    musicBtn.classList.add('playing');
+    if (currentMusicKey) {
+      const key = currentMusicKey;
+      currentMusicKey = null;
+      startMusicForPage(key);
+    }
+  }
+
+  const musicBtn = document.getElementById('musicBtn');
+  musicBtn.addEventListener('click', () => {
+    if (musicOn) stopMusic();
+    else resumeMusic();
+  });
+
+  /* MUSIC STYLE SWITCH */
+  const styleBtn = document.getElementById('styleBtn');
+  styleBtn.addEventListener('click', () => {
+    currentMusicStyle = (currentMusicStyle === 'amapiano') ? 'lovestory' : 'amapiano';
+    styleBtn.textContent = currentMusicStyle === 'amapiano'
+      ? '🎹 Style: Amapiano Christmas'
+      : '💔 Style: Love Story';
+
+    const key = currentMusicKey || 'wish';
+    currentMusicKey = null;
+    if (musicOn) startMusicForPage(key);
+  });
+
+  function unlockAudioAndStartMusic() {
+    getAudioCtx();
+    if (musicOn && !musicTimer) startMusicForPage(currentMusicKey || 'wish');
+    window.removeEventListener('pointerdown', unlockAudioAndStartMusic);
+    window.removeEventListener('keydown', unlockAudioAndStartMusic);
+    window.removeEventListener('touchstart', unlockAudioAndStartMusic);
+  }
+  window.addEventListener('pointerdown', unlockAudioAndStartMusic);
+  window.addEventListener('keydown', unlockAudioAndStartMusic);
+  window.addEventListener('touchstart', unlockAudioAndStartMusic);
+
+  try { startMusicForPage('wish'); } catch(e) {}
+
+  /* ================= LANGUAGE SYSTEM ================= */
+  let currentLang = 'en';
+
+  const i18n = {
+    en: {
+      headerSub: "2027 Friendship Game · 6 Steps",
+      topPhotoText: "LET SEE THAT YOU ARE THE REALLY FRDS 😉🤔🤞👌",
+      step1: "1. Wish", step2: "2. Quiz", step3: "3. Pic", step4: "4. Results+Thanks", step5: "5. Shot", step6: "6. Celebrate+Exit",
+      wishFriendLabel: "Friend's name",
+      wishTextLabel: "Your New Year wish",
+      makeWishBtn: "Make My Wish ✨",
+      wishTo: "A New Year wish for",
+      wishFooter: "Two Fours · Happy New Year 2027 🎉",
+      copyBtn: "Copy Wish 📋",
+      congratsTitle: "Congratulations!",
+      congratsMsgText: "Your New Year wish has been created successfully!<br>Now, let's play the <strong>Friendship Quiz</strong>! 🎮",
+      goToQuizBtn: "Go to Quiz ➡️",
+      quizQuestionPrefix: "Question",
+      quizOf: "of",
+      quizSecondsLeft: "⏱️ {s}s left",
+      quizTimeout: "⏰ Time is up!",
+      quizCorrect: "✅ Correct!",
+      quizWrong: "❌ Wrong!",
+      quizTimeoutMsg: "⏰ Time is up! Moving to next question...",
+      quizScoreTitle: "Congratulations!",
+      quizScoreMsgPerfect: "Perfect score! You are a TRUE friend! Two Fours wishes you a Happy 2027! 🎉",
+      quizScoreMsgGreat: "Great job! You really know what friendship means. Happy 2027!",
+      quizScoreMsgGood: "Good job! Keep spreading kindness to your friends in 2027!",
+      quizScoreMsgLow: "Nice try! A true friend always learns and grows. Happy New Year 2027!",
+      quizScoreBtn: "Next: Choose Picture ➡️",
+      quizZeroTitle: "BOOM HIM/HER! 🤣🤣🙆",
+      quizZeroMsg: "<strong>BOOM!</strong> You got 0 out of 5!<br>Two Fours says: try again and be a better friend in 2027! 🤣🎉",
+      quizZeroTryAgain: "Try Quiz Again 🔄",
+      quizZeroNext: "Next: Choose Picture ➡️",
+      picFriendLabel: "Friend's name",
+      picTitleLabel: "📸 PUT YOUR FAVORITE PIC WITH YOUR FRIEND",
+      chooseLibraryBtn: "📱 Choose from Library",
+      takePhotoBtn: "📷 Take a Photo",
+      picPreviewEmpty: "Put your favorite pic with your friend here 📸",
+      picLeftBtn: "⬅️ Left", picRightBtn: "➡️ Right", picUpBtn: "⬆️ Up", picDownBtn: "⬇️ Down",
+      picCenterBtn: "🎯 Center",
+      picTip: "Drag your pic with your friend or use the buttons to move it where you want 👆",
+      goodWordsLabel: "Good words for your friend",
+      showGoodWordsBtn: "Show Pic & Good Words 💛",
+      gwTitle: "Your favorite pic with your friend",
+      gwFooter: "Two Fours · Happy New Year 2027 🎉",
+      goToResultsBtn: "Next: Results + Thank You ➡️",
+      thanksTitle: "🙏 Thank You!",
+      thanksMsg: "Thank you for playing Two Fours and spreading love and friendship for 2027! 🎆",
+      thanksMsg2: "Two Fours would like to greet and congratulate you! 🎉",
+      finalResultsTitle: "Your Final Results 🏆",
+      generateResultsBtn: "Show My Results & Congratulations 🎉",
+      shotTitle: "📸 Screenshot & Show Your Friend",
+      shotBrand: "TWO FOURS",
+      shotTitleCard: "Happy New Year 2027 🎉",
+      shotPicEmpty: "No pic with friend",
+      shotTip: "Take a screenshot of the card above 📱 and send it to your friend!",
+      goToFinalStepBtn: "Next: Celebrate + Exit 🎊",
+      finalFlowTitle: "Celebrate + Exit!",
+      finalFlowText: "Two Fours celebrates you and your friend! 🎉<br>Open the big Celebration + Exit screen with fireworks and its own green background.",
+      openFinalOverlayBtn: "Open Celebration + Exit 🎊",
+      finalFlowNote: "You have completed all 6 steps of the Two Fours 2027 Friendship Game.",
+      finalCelebrateTitle: "Two Fours Celebrates You!",
+      finalCelebrateMsg: "<span class='highlight'>Congratulations!</span> You completed all 6 steps and spread love and friendship for <strong>2027</strong>! 🎉<br><br>This is also the end of the game — thank you for playing!",
+      restartBtn: "Start Again 🔄",
+      leaveBtn: "Close Game 🚪",
+      finalExitNote: "Tip: The <strong>Close Game</strong> button closes the tab — if your browser blocks it, simply close this window manually.",
+      boomTitle: "BOOM HER! 🤣🤣🙆",
+      boomMsg: "Oh no! You didn't pass the friendship quiz...<br><strong>BOOM!</strong> Two Fours says: try again and be a better friend in 2027! 🤣🎉",
+      boomTryAgain: "Start Quiz Again 🔄",
+      boomShot: "Go to Screenshot Card 📸"
+    },
+    rw: {
+      headerSub: "Umukino w'Ubucuti 2027 · Intambwe 6",
+      topPhotoText: "REKA TUBONE KO URI UMUVANDIMWE NYABO 😉🤔🤞👌",
+      step1: "1. Icyifuzo", step2: "2. Ikizamini", step3: "3. Ifoto", step4: "4. Ibisubizo+Murakoze", step5: "5. Ifoto y'ibisubizo", step6: "6. Twishimire+Sohoka",
+      wishFriendLabel: "Izina ry'umuvandimwe",
+      wishTextLabel: "Icyifuzo cyawe cy'umwaka mushya",
+      makeWishBtn: "Kora Icyifuzo Cyawe ✨",
+      wishTo: "Icyifuzo cy'umwaka mushya kuri",
+      wishFooter: "Two Fours · Umwaka Mushya Mwiza 2027 🎉",
+      copyBtn: "Koporora Icyifuzo 📋",
+      congratsTitle: "Twishimiye!",
+      congratsMsgText: "Icyifuzo cyawe cy'umwaka mushya cyakozwe neza!<br>Ubu, reka dukine <strong>Ikizamini cy'Ubucuti</strong>! 🎮",
+      goToQuizBtn: "Jya ku Kizamini ➡️",
+      quizQuestionPrefix: "Ikibazo",
+      quizOf: "kuri",
+      quizSecondsLeft: "⏱️ {s}s bisigaye",
+      quizTimeout: "⏰ Igihe cyarangiye!",
+      quizCorrect: "✅ Ni byo!",
+      quizWrong: "❌ Si byo!",
+      quizTimeoutMsg: "⏰ Igihe cyarangiye! Tujya ku kibazo gikurikira...",
+      quizScoreTitle: "Twishimiye!",
+      quizScoreMsgPerfect: "Amanota yuzuye! Uri umuvandimwe nyabo! Two Fours igushimiye Umwaka Mushya 2027! 🎉",
+      quizScoreMsgGreat: "Byakozwe neza! Uzi neza icyo ubucuti bisobanura. Umwaka Mushya Mwiza 2027!",
+      quizScoreMsgGood: "Ni byiza! Komeza ukwirakure ubuntu ku nshuti zawe muri 2027!",
+      quizScoreMsgLow: "Wagerageje! Umuvandimwe nyabo yigira buri gihe. Umwaka Mushya Mwiza 2027!",
+      quizScoreBtn: "Komeza: Hitamo Ifoto ➡️",
+      quizZeroTitle: "BOOM WE! 🤣🤣🙆",
+      quizZeroMsg: "<strong>BOOM!</strong> Wabonye 0 kuri 5!<br>Two Fours ivuga: gerageza kandi ube umuvandimwe mwiza muri 2027! 🤣🎉",
+      quizZeroTryAgain: "Ongera Ukore Ikizamini 🔄",
+      quizZeroNext: "Komeza: Hitamo Ifoto ➡️",
+      picFriendLabel: "Izina ry'umuvandimwe",
+      picTitleLabel: "📸 SHYIRAMO IFOTO WISHIMIRA KUYE NA NSHUTI YAWE",
+      chooseLibraryBtn: "📱 Hitamo mu mafoto",
+      takePhotoBtn: "📷 Fata Ifoto",
+      picPreviewEmpty: "Shyiramo ifoto wishimira kuye na nshuti yawe hano 📸",
+      picLeftBtn: "⬅️ Ibumoso", picRightBtn: "➡️ Iburyo", picUpBtn: "⬆️ Hejuru", picDownBtn: "⬇️ Hasi",
+      picCenterBtn: "🎯 Hagati",
+      picTip: "Kurura ifoto yawe na nshuti yawe cyangwa ukoreshe buto kugira ngo uyijyane aho ushaka 👆",
+      goodWordsLabel: "Amagambo meza ku nshuti yawe",
+      showGoodWordsBtn: "Erekana Ifoto n'Amagambo Meza 💛",
+      gwTitle: "Ifoto wishimira kuye na nshuti yawe",
+      gwFooter: "Two Fours · Umwaka Mushya Mwiza 2027 🎉",
+      goToResultsBtn: "Komeza: Ibisubizo + Murakoze ➡️",
+      thanksTitle: "🙏 Murakoze!",
+      thanksMsg: "Murakoze gukina Two Fours no kwizana urukundo n'ubucuti muri 2027! 🎆",
+      thanksMsg2: "Two Fours ikwifuriza umwaka mushya mwiza! 🎉",
+      finalResultsTitle: "Ibisubizo Byawe Byanyuma 🏆",
+      generateResultsBtn: "Erekana Ibisubizo Byanjye & Twishimiye 🎉",
+      shotTitle: "📸 Fata Ifoto y'Ibisubizo wereke nshuti yawe",
+      shotBrand: "TWO FOURS",
+      shotTitleCard: "Umwaka Mushya Mwiza 2027 🎉",
+      shotPicEmpty: "Nta foto na nshuti",
+      shotTip: "Fata screenshot y'ikarita iri hejuru 📱 uyereke nshuti yawe!",
+      goToFinalStepBtn: "Komeza: Twishimire + Sohoka 🎊",
+      finalFlowTitle: "Twishimire + Sohoka!",
+      finalFlowText: "Two Fours ikwishimira na nshuti yawe! 🎉<br>Fungura ikarita nini y'Twishimire + Sohoka ifite fireworks n'ibara ry'icyatsi.",
+      openFinalOverlayBtn: "Fungura Twishimire + Sohoka 🎊",
+      finalFlowNote: "Warangije intambwe zose 6 z'umukino wa Two Fours 2027.",
+      finalCelebrateTitle: "Two Fours Ikwishimira!",
+      finalCelebrateMsg: "<span class='highlight'>Twishimiye!</span> Warangije intambwe zose 6 ukwiza urukundo n'ubucuti muri <strong>2027</strong>! 🎉<br><br>Uyu ni umukino urangiye — murakoze gukina!",
+      restartBtn: "Ongera Utangire 🔄",
+      leaveBtn: "Funga Umukino 🚪",
+      finalExitNote: "Icyitonderwa: Buto <strong>Funga Umukino</strong> ifunga tab — niba browser ibujije, fungura idirishya w'ikiganza.",
+      boomTitle: "BOOM WE! 🤣🤣🙆",
+      boomMsg: "Yoo! Ntabwo watsinze ikizamini cy'ubucuti...<br><strong>BOOM!</strong> Two Fours ivuga: gerageza kandi ube umuvandimwe mwiza muri 2027! 🤣🎉",
+      boomTryAgain: "Ongera Utangire Ikizamini 🔄",
+      boomShot: "Jya ku Ifoto y'Ibisubizo 📸"
+    },
+    fr: {
+      headerSub: "Jeu d'Amitié 2027 · 6 Étapes",
+      topPhotoText: "VOYONS SI TU ES UN VRAI AMI 😉🤔🤞👌",
+      step1: "1. Vœu", step2: "2. Quiz", step3: "3. Photo", step4: "4. Résultats+Merci", step5: "5. Capture", step6: "6. Célébrer+Sortir",
+      wishFriendLabel: "Nom de l'ami(e)",
+      wishTextLabel: "Ton vœu du Nouvel An",
+      makeWishBtn: "Faire Mon Vœu ✨",
+      wishTo: "Un vœu du Nouvel An pour",
+      wishFooter: "Two Fours · Bonne Année 2027 🎉",
+      copyBtn: "Copier le Vœu 📋",
+      congratsTitle: "Félicitations !",
+      congratsMsgText: "Ton vœu du Nouvel An a été créé avec succès !<br>Maintenant, jouons au <strong>Quiz d'Amitié</strong> ! 🎮",
+      goToQuizBtn: "Aller au Quiz ➡️",
+      quizQuestionPrefix: "Question",
+      quizOf: "sur",
+      quizSecondsLeft: "⏱️ {s}s restantes",
+      quizTimeout: "⏰ Temps écoulé !",
+      quizCorrect: "✅ Correct !",
+      quizWrong: "❌ Faux !",
+      quizTimeoutMsg: "⏰ Temps écoulé ! Passage à la question suivante...",
+      quizScoreTitle: "Félicitations !",
+      quizScoreMsgPerfect: "Score parfait ! Tu es un VRAI ami ! Two Fours te souhaite une Bonne Année 2027 ! 🎉",
+      quizScoreMsgGreat: "Excellent travail ! Tu sais vraiment ce que signifie l'amitié. Bonne Année 2027 !",
+      quizScoreMsgGood: "Bon travail ! Continue à répandre la gentillesse à tes amis en 2027 !",
+      quizScoreMsgLow: "Bien essayé ! Un vrai ami apprend et grandit toujours. Bonne Année 2027 !",
+      quizScoreBtn: "Suivant : Choisir une Photo ➡️",
+      quizZeroTitle: "BOOM ! 🤣🤣🙆",
+      quizZeroMsg: "<strong>BOOM !</strong> Tu as eu 0 sur 5 !<br>Two Fours dit : réessaie et sois un meilleur ami en 2027 ! 🤣🎉",
+      quizZeroTryAgain: "Réessayer le Quiz 🔄",
+      quizZeroNext: "Suivant : Choisir une Photo ➡️",
+      picFriendLabel: "Nom de l'ami(e)",
+      picTitleLabel: "📸 METS TA PHOTO PRÉFÉRÉE AVEC TON AMI(E)",
+      chooseLibraryBtn: "📱 Choisir dans la galerie",
+      takePhotoBtn: "📷 Prendre une Photo",
+      picPreviewEmpty: "Mets ta photo préférée avec ton ami(e) ici 📸",
+      picLeftBtn: "⬅️ Gauche", picRightBtn: "➡️ Droite", picUpBtn: "⬆️ Haut", picDownBtn: "⬇️ Bas",
+      picCenterBtn: "🎯 Centre",
+      picTip: "Glisse ta photo avec ton ami(e) ou utilise les boutons pour la déplacer où tu veux 👆",
+      goodWordsLabel: "Beaux mots pour ton ami(e)",
+      showGoodWordsBtn: "Montrer Photo & Beaux Mots 💛",
+      gwTitle: "Ta photo préférée avec ton ami(e)",
+      gwFooter: "Two Fours · Bonne Année 2027 🎉",
+      goToResultsBtn: "Suivant : Résultats + Merci ➡️",
+      thanksTitle: "🙏 Merci !",
+      thanksMsg: "Merci d'avoir joué à Two Fours et de répandre l'amour et l'amitié pour 2027 ! 🎆",
+      thanksMsg2: "Two Fours te salue et te félicite ! 🎉",
+      finalResultsTitle: "Tes Résultats Finaux 🏆",
+      generateResultsBtn: "Montrer Mes Résultats & Félicitations 🎉",
+      shotTitle: "📸 Capture & Montre à Ton Ami(e)",
+      shotBrand: "TWO FOURS",
+      shotTitleCard: "Bonne Année 2027 🎉",
+      shotPicEmpty: "Pas de photo avec ami(e)",
+      shotTip: "Prends une capture d'écran de la carte ci-dessus 📱 et envoie-la à ton ami(e) !",
+      goToFinalStepBtn: "Suivant : Célébrer + Sortir 🎊",
+      finalFlowTitle: "Célébrer + Sortir !",
+      finalFlowText: "Two Fours te célèbre toi et ton ami(e) ! 🎉<br>Ouvre le grand écran Célébrer + Sortir avec feux d'artifice et son propre fond vert.",
+      openFinalOverlayBtn: "Ouvrir Célébrer + Sortir 🎊",
+      finalFlowNote: "Tu as terminé les 6 étapes du Jeu d'Amitié Two Fours 2027.",
+      finalCelebrateTitle: "Two Fours Te Célèbre !",
+      finalCelebrateMsg: "<span class='highlight'>Félicitations !</span> Tu as terminé les 6 étapes et répandu l'amour et l'amitié pour <strong>2027</strong> ! 🎉<br><br>C'est aussi la fin du jeu — merci d'avoir joué !",
+      restartBtn: "Recommencer 🔄",
+      leaveBtn: "Fermer le Jeu 🚪",
+      finalExitNote: "Astuce : Le bouton <strong>Fermer le Jeu</strong> ferme l'onglet — si ton navigateur le bloque, ferme simplement cette fenêtre manuellement.",
+      boomTitle: "BOOM ! 🤣🤣🙆",
+      boomMsg: "Oh non ! Tu n'as pas réussi le quiz d'amitié...<br><strong>BOOM !</strong> Two Fours dit : réessaie et sois un meilleur ami en 2027 ! 🤣🎉",
+      boomTryAgain: "Recommencer le Quiz 🔄",
+      boomShot: "Aller à la Capture 📸"
+    }
+  };
+
+  const T = (key) => (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key;
+
+  /* HARD / SERIOUS QUESTIONS */
+  const questionPool = [
+    {
+      en: { q: "Your friend tells you a secret that could hurt someone else. What is the most responsible thing to do?", options: ["Keep it secret no matter what", "Encourage them to tell the truth or tell a trusted adult if someone is in danger", "Tell everyone in the group", "Ignore it completely"], answer: 1 },
+      rw: { q: "Nshuti yawe ikubwiye ibanga rishobora kugirira nabi undi muntu. Ni iki gikwiye gukorwa?", options: ["Kuguma ari ibanga uko byagenda kose", "Kumushishikariza kuvugisha ukuri cyangwa kubwira umuntu mukuru wizewe niba hari uri mu kaga", "Kubibwira abandi bose mu itsinda", "Kubyirengagiza burundu"], answer: 1 },
+      fr: { q: "Ton ami(e) te confie un secret qui pourrait blesser quelqu'un d'autre. Quelle est la chose la plus responsable à faire ?", options: ["Garder le secret quoi qu'il arrive", "L'encourager à dire la vérité ou prévenir un adulte de confiance si quelqu'un est en danger", "Le dire à tout le groupe", "L'ignorer complètement"], answer: 1 }
+    },
+    {
+      en: { q: "You borrowed money from your friend and forgot to pay it back. What should you do?", options: ["Pretend you don't remember", "Apologize and pay it back as soon as possible", "Blame them for lending it", "Avoid them"], answer: 1 },
+      rw: { q: "Wazanye amafaranga kuri nshuti yawe ukibagirwa kuyishyura. Ukwiye gukora iki?", options: ["Kwitwara nkaho ntubibuka", "Kumusaba imbabazi no kuyishyura vuba bishoboka", "Kumurega ko yayigutije", "Kumwihisha"], answer: 1 },
+      fr: { q: "Tu as emprunté de l'argent à ton ami(e) et tu as oublié de rembourser. Que dois-tu faire ?", options: ["Faire semblant de ne pas t'en souvenir", "T'excuser et rembourser dès que possible", "Lui reprocher de t'avoir prêté", "L'éviter"], answer: 1 }
+    },
+    {
+      en: { q: "Your friend is being bullied at school. What is the best action?", options: ["Laugh along so you don't become a target", "Stay silent and do nothing", "Support them and report the bullying to a teacher or adult", "Post about it online"], answer: 2 },
+      rw: { q: "Nshuti yawe irekerezwa mu ishuri. Ni iki gikwiye gukorwa?", options: ["Guseka na bo kugira ngo nawe utazarekererezwa", "Kuciumura ntubikore", "Kuyishyigikira no kubwira umwarimu cyangwa umuntu mukuru", "Kubishyira kuri interineti"], answer: 2 },
+      fr: { q: "Ton ami(e) est harcelé(e) à l'école. Quelle est la meilleure action ?", options: ["Rire avec eux pour ne pas devenir une cible", "Rester silencieux et ne rien faire", "Le soutenir et signaler le harcèlement à un professeur ou un adulte", "Publier cela en ligne"], answer: 2 }
+    },
+    {
+      en: { q: "You and your friend had a serious argument. What is the healthiest first step?", options: ["Stop talking to them forever", "Tell everyone your side of the story", "Calm down, then talk honestly and listen to their side", "Pretend nothing happened"], answer: 2 },
+      rw: { q: "Wowe na nshuti yawe mwagiranye impaka zikomeye. Ni iki cya mbere cyiza?", options: ["Kureka kuvugana nayo burundu", "Kubwira abantu bose ibyagutse", "Kutuma umutima, hanyuma muvugane ukuri kandi wumve nawe", "Kwitwara nkaho ntacyabaye"], answer: 2 },
+      fr: { q: "Toi et ton ami(e) avez eu une dispute sérieuse. Quelle est la première étape la plus saine ?", options: ["Arrêter de lui parler pour toujours", "Raconter ton côté de l'histoire à tout le monde", "Te calmer, puis parler honnêtement et écouter son point de vue", "Faire semblant que rien ne s'est passé"], answer: 2 }
+    },
+    {
+      en: { q: "Your friend asks you to lie for them to their parents. What should you do?", options: ["Always lie for them", "Refuse to lie and encourage them to be honest", "Tell their parents everything without talking to them first", "Lie but ask for a favor in return"], answer: 1 },
+      rw: { q: "Nshuti yawe igusaba kuyibeshya ku babyeyi bayo. Ukwiye gukora iki?", options: ["Kuyibeshya buri gihe", "Kwangwa kuyibeshya no kuyishishikariza kuvugisha ukuri", "Kubwira ababyeyi bayo byose utabanje kubivugana na yo", "Kuyibeshya ariko usabe igihembo"], answer: 1 },
+      fr: { q: "Ton ami(e) te demande de mentir pour lui/elle à ses parents. Que dois-tu faire ?", options: ["Toujours mentir pour lui/elle", "Refuser de mentir et l'encourager à être honnête", "Tout dire à ses parents sans lui parler d'abord", "Mentir mais demander une faveur en retour"], answer: 1 }
+    },
+    {
+      en: { q: "Your friend is making a dangerous decision. What does a true friend do?", options: ["Say nothing and let them do it", "Encourage them to do it faster", "Speak up honestly and try to stop them from getting hurt", "Record it for fun"], answer: 2 },
+      rw: { q: "Nshuti yawe irimo gufata icyemezo giteje akaga. Umuvandimwe nyabo akora iki?", options: ["Ntacyavuga akayireka ibikore", "Kuyishishikariza kubyihutisha", "Kuvugira ukuri no kuyibuza kwigirira nabi", "Kubifata amashusho mu byishimo"], answer: 2 },
+      fr: { q: "Ton ami(e) prend une décision dangereuse. Que fait un vrai ami ?", options: ["Ne rien dire et le laisser faire", "L'encourager à le faire plus vite", "Parler honnêtement et essayer de l'empêcher de se blesser", "Filmer pour s'amuser"], answer: 2 }
+    },
+    {
+      en: { q: "You see your friend cheating in a test. What is the right thing to do?", options: ["Join them and cheat too", "Warn them it's wrong and encourage them to study honestly", "Tell the whole class", "Ignore it completely"], answer: 1 },
+      rw: { q: "Ubonye nshuti yawe yibeshya mu kizamini. Ni iki gikwiye gukorwa?", options: ["Kwifatanya na yo ukibeshya", "Kuyibwira ko ari bibi no kuyishishikariza kwiga mu buryo bwiza", "Kubibwira ikilasi cyose", "Kubyirengagiza burundu"], answer: 1 },
+      fr: { q: "Tu vois ton ami(e) tricher à un examen. Que faut-il faire ?", options: ["Tricher aussi avec lui/elle", "Lui dire que c'est mal et l'encourager à étudier honnêtement", "Le dire à toute la classe", "L'ignorer complètement"], answer: 1 }
+    },
+    {
+      en: { q: "Your friend shares a private photo of someone without permission. What should you do?", options: ["Share it too", "Tell them to delete it and respect privacy", "Save it for later", "Do nothing"], answer: 1 },
+      rw: { q: "Nshuti yawe isangije ifoto y'umuntu mu ibanga nta ruhushya. Ukwiye gukora iki?", options: ["Kuyisangiza nawe", "Kuyibwira kuyisiba no kubahiriza ubuzima bwite", "Kuyibika ngo uzayikoreshe", "Ntacyavuga"], answer: 1 },
+      fr: { q: "Ton ami(e) partage une photo privée de quelqu'un sans permission. Que dois-tu faire ?", options: ["La partager aussi", "Lui dire de la supprimer et de respecter la vie privée", "La garder pour plus tard", "Ne rien faire"], answer: 1 }
+    },
+    {
+      en: { q: "Your friend is always asking for favors but never helps you back. What is the best response?", options: ["Stop being friends immediately", "Talk to them honestly about how you feel and set boundaries", "Do the same to them to teach a lesson", "Tell everyone they are selfish"], answer: 1 },
+      rw: { q: "Nshuti yawe ihora igusaba ubufasha ariko ntiyigire igufasha. Ni iki cyiza gukora?", options: ["Kureka ubucuti ako kanya", "Kuyivugisha ukuri uko wiyumva no kwishyiraho imipaka", "Kuyikorera ibyo nyine ngo yige", "Kubwira abantu bose ko ari umunyabwoba"], answer: 1 },
+      fr: { q: "Ton ami(e) te demande toujours des faveurs mais ne t'aide jamais en retour. Quelle est la meilleure réponse ?", options: ["Arrêter l'amitié immédiatement", "Lui parler honnêtement de ce que tu ressens et fixer des limites", "Faire la même chose pour lui donner une leçon", "Dire à tout le monde qu'il/elle est égoïste"], answer: 1 }
+    },
+    {
+      en: { q: "You made a serious mistake that hurt your friend. What should you do?", options: ["Blame them for being too sensitive", "Apologize sincerely, take responsibility, and change your behavior", "Buy them a gift and never mention it", "Wait until they forget"], answer: 1 },
+      rw: { q: "Wagize ikosa rikomeye ryakomeretse nshuti yawe. Ukwiye gukora iki?", options: ["Kumurega ko ari umunyamutima mubi", "Kumusaba imbabazi byukuri, wemere icyo ukoreye kandi uhindure imyitwarire yawe", "Kumuha impano ariko ntuzongere kubivuga", "Kureka baze kwibagirwa"], answer: 1 },
+      fr: { q: "Tu as fait une grave erreur qui a blessé ton ami(e). Que dois-tu faire ?", options: ["Lui reprocher d'être trop sensible", "T'excuser sincèrement, assumer la responsabilité et changer ton comportement", "Lui acheter un cadeau et ne plus en parler", "Attendre qu'il/elle oublie"], answer: 1 }
+    }
+  ];
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  const QUIZ_SIZE = 5;
+  let activeQuiz = [];
+
+  function buildRandomQuiz() {
+    const poolCopy = shuffleArray(questionPool);
+    const picked = poolCopy.slice(0, QUIZ_SIZE);
+    return picked.map(item => {
+      const langItem = item[currentLang] || item.en;
+      const correctText = langItem.options[langItem.answer];
+      const shuffledOptions = shuffleArray(langItem.options);
+      const newAnswerIndex = shuffledOptions.indexOf(correctText);
+      return { q: langItem.q, options: shuffledOptions, answer: newAnswerIndex };
+    });
+  }
+
+  /* ================= STATE ================= */
+  const appState = {
+    friendName: '',
+    wish: '',
+    quizScore: 0,
+    quizTotal: 5,
+    quizDone: false,
+    picFriendName: '',
+    picDataURL: '',
+    goodWords: '',
+    picPosX: 50,
+    picPosY: 50,
+    currentStep: 1
+  };
+
+  /* ================= STEP NAVIGATION ================= */
+  const pages = [
+    document.getElementById('wishPage'),
+    document.getElementById('gamePage'),
+    document.getElementById('picPage'),
+    document.getElementById('resultPage'),
+    document.getElementById('shotPage'),
+    document.getElementById('finalFlowPage')
+  ];
+  const dots = [dot1, dot2, dot3, dot4, dot5, dot6];
+
+  const stepMusicKeys = { 1: 'wish', 2: 'quiz', 3: 'pic', 4: 'thanks', 5: 'shot', 6: 'celebrate' };
+
+  function goToStep(stepNumber) {
+    appState.currentStep = stepNumber;
+    pages.forEach((p, i) => p.classList.toggle('active', i === stepNumber - 1));
+    dots.forEach((d, i) => {
+      d.classList.remove('active', 'done');
+      if (i < stepNumber - 1) d.classList.add('done');
+      if (i === stepNumber - 1) d.classList.add('active');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    startMusicForPage(stepMusicKeys[stepNumber] || 'wish');
+    if (stepNumber === 2) startQuiz();
+    if (stepNumber === 4) buildSummary();
+    if (stepNumber === 5) buildShotCard();
+    if (stepNumber === 6) playNoisySound();
+  }
+
+  /* ================= LANGUAGE APPLY ================= */
+  function applyLanguage() {
+    document.getElementById('headerSub').textContent = T('headerSub');
+    document.getElementById('topPhotoText').textContent = T('topPhotoText');
+    dot1.textContent = T('step1'); dot2.textContent = T('step2'); dot3.textContent = T('step3');
+    dot4.textContent = T('step4'); dot5.textContent = T('step5'); dot6.textContent = T('step6');
+
+    document.getElementById('wishFriendLabel').textContent = T('wishFriendLabel');
+    document.getElementById('wishTextLabel').textContent = T('wishTextLabel');
+    document.getElementById('makeWishBtn').textContent = T('makeWishBtn');
+    document.getElementById('wishTo').textContent = T('wishTo');
+    document.getElementById('wishFooter').textContent = T('wishFooter');
+    document.getElementById('copyBtn').textContent = T('copyBtn');
+
+    document.getElementById('congratsTitle').textContent = T('congratsTitle');
+    document.getElementById('goToQuizBtn').textContent = T('goToQuizBtn');
+
+    document.getElementById('picFriendLabel').textContent = T('picFriendLabel');
+    document.getElementById('picTitleLabel').textContent = T('picTitleLabel');
+    document.getElementById('chooseLibraryBtn').textContent = T('chooseLibraryBtn');
+    document.getElementById('takePhotoBtn').textContent = T('takePhotoBtn');
+    if (!appState.picDataURL) {
+      document.getElementById('picPreview').textContent = T('picPreviewEmpty');
+    }
+    document.getElementById('picLeftBtn').textContent = T('picLeftBtn');
+    document.getElementById('picRightBtn').textContent = T('picRightBtn');
+    document.getElementById('picUpBtn').textContent = T('picUpBtn');
+    document.getElementById('picDownBtn').textContent = T('picDownBtn');
+    document.getElementById('picCenterBtn').textContent = T('picCenterBtn');
+    document.getElementById('picTip').textContent = T('picTip');
+    document.getElementById('goodWordsLabel').textContent = T('goodWordsLabel');
+    document.getElementById('showGoodWordsBtn').textContent = T('showGoodWordsBtn');
+    document.getElementById('gwTitle').textContent = T('gwTitle');
+    document.getElementById('gwFooter').textContent = T('gwFooter');
+    document.getElementById('goToResultsBtn').textContent = T('goToResultsBtn');
+
+    document.getElementById('thanksTitle').textContent = T('thanksTitle');
+    document.getElementById('thanksMsg').textContent = T('thanksMsg');
+    document.getElementById('thanksMsg2').textContent = T('thanksMsg2');
+    document.getElementById('finalResultsTitle').textContent = T('finalResultsTitle');
+    document.getElementById('generateResultsBtn').textContent = T('generateResultsBtn');
+
+    document.getElementById('shotTitle').textContent = T('shotTitle');
+    document.getElementById('shotTip').textContent = T('shotTip');
+    document.getElementById('goToFinalStepBtn').textContent = T('goToFinalStepBtn');
+
+    document.getElementById('finalFlowTitle').textContent = T('finalFlowTitle');
+    document.getElementById('finalFlowText').innerHTML = T('finalFlowText');
+    document.getElementById('openFinalOverlayBtn').textContent = T('openFinalOverlayBtn');
+    document.getElementById('finalFlowNote').textContent = T('finalFlowNote');
+
+    document.getElementById('finalCelebrateTitle').textContent = T('finalCelebrateTitle');
+    document.getElementById('finalCelebrateMsg').innerHTML = T('finalCelebrateMsg');
+    document.getElementById('restartBtn').textContent = T('restartBtn');
+    document.getElementById('leaveBtn').textContent = T('leaveBtn');
+    document.getElementById('finalExitNote').innerHTML = T('finalExitNote');
+
+    document.getElementById('zeroTryAgainBtn').textContent = T('quizZeroTryAgain');
+    document.getElementById('zeroGoToPicBtn').textContent = T('quizZeroNext');
+    document.getElementById('goToPicBtn').textContent = T('quizScoreBtn');
+
+    document.getElementById('tryQuizAgainBtn').textContent = T('boomTryAgain');
+    document.getElementById('goToShotBtn').textContent = T('boomShot');
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentLang = btn.dataset.lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyLanguage();
+
+      if (appState.currentStep === 2 && !appState.quizDone) {
+        startQuiz();
+      }
+    });
+  });
+
+  /* ================= WISH ================= */
+  const friendName = document.getElementById('friendName');
+  const wishText   = document.getElementById('wishText');
+  const makeBtn    = document.getElementById('makeWishBtn');
+  const result     = document.getElementById('result');
+  const resultName = document.getElementById('resultName');
+  const resultWish = document.getElementById('resultWish');
+  const copyBtn    = document.getElementById('copyBtn');
+  const toast      = document.getElementById('toast');
+
+  const congratsPage = document.getElementById('congratsPage');
+  const congratsName = document.getElementById('congratsName');
+  const goToQuizBtn  = document.getElementById('goToQuizBtn');
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  function createConfetti(container) {
+    container.querySelectorAll('.confetti').forEach(el => el.remove());
+    const colors = ['#ffd700', '#ff6a00', '#ff4d4d', '#4dd2ff', '#7cff4d', '#ffffff'];
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      c.style.animationDelay = (Math.random() * 2) + 's';
+      c.style.transform = `rotate(${Math.random() * 360}deg)`;
+      container.appendChild(c);
+    }
+  }
+
+  makeBtn.addEventListener('click', () => {
+    const name = friendName.value.trim();
+    const wish = wishText.value.trim();
+    if (!name) { showToast('Please enter your friend\'s name'); friendName.focus(); return; }
+    if (!wish) { showToast('Please write a New Year wish'); wishText.focus(); return; }
+
+    appState.friendName = name;
+    appState.wish = wish;
+
+    resultName.textContent = name;
+    resultWish.textContent = wish;
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    setTimeout(() => {
+      congratsName.textContent = name;
+      document.getElementById('congratsMsgText').innerHTML = T('congratsMsgText');
+      createConfetti(congratsPage);
+      congratsPage.classList.add('show');
+      playCelebrationSound();
+    }, 700);
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = `To ${appState.friendName}:\n${appState.wish}\n\n— Two Fours · Happy New Year 2027 🎉`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied to clipboard!');
+    } catch {
+      showToast('Copy failed — please select and copy manually');
+    }
+  });
+
+  goToQuizBtn.addEventListener('click', () => {
+    congratsPage.classList.remove('show');
+    congratsPage.querySelectorAll('.confetti').forEach(el => el.remove());
+    goToStep(2);
+  });
+
+  /* ================= QUIZ ================= */
+  const quizCard        = document.getElementById('quizCard');
+  const quizProgress    = document.getElementById('quizProgress');
+  const quizQuestion    = document.getElementById('quizQuestion');
+  const quizOptions     = document.getElementById('quizOptions');
+  const quizFeedback    = document.getElementById('quizFeedback');
+  const quizScoreScreen = document.getElementById('quizScoreScreen');
+  const quizZeroBoom    = document.getElementById('quizZeroBoom');
+  const finalScore      = document.getElementById('finalScore');
+  const scoreTitle      = document.getElementById('scoreTitle');
+  const scoreMsg        = document.getElementById('scoreMsg');
+  const scoreEmoji      = document.getElementById('scoreEmoji');
+  const goToPicBtn      = document.getElementById('goToPicBtn');
+  const zeroTryAgainBtn = document.getElementById('zeroTryAgainBtn');
+  const zeroGoToPicBtn  = document.getElementById('zeroGoToPicBtn');
+  const soundToggle     = document.getElementById('soundToggle');
+  const quizTimerText   = document.getElementById('quizTimerText');
+  const quizTimerBar    = document.getElementById('quizTimerBar');
+
+  soundToggle.addEventListener('click', () => {
+    sfxEnabled = !sfxEnabled;
+    soundToggle.textContent = sfxEnabled ? '🔊 SFX ON' : '🔇 SFX OFF';
+    if (sfxEnabled) getAudioCtx();
+  });
+
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+  let timerInterval = null;
+  let timeLeft = 20;
+  const TIME_LIMIT = 20;
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  function startTimer() {
+    stopTimer();
+    timeLeft = TIME_LIMIT;
+    updateTimerUI();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerUI();
+      if (timeLeft <= 0) {
+        stopTimer();
+        handleTimeout();
+      }
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    const secs = Math.max(0, timeLeft);
+    quizTimerText.textContent = T('quizSecondsLeft').replace('{s}', secs);
+    const pct = (secs / TIME_LIMIT) * 100;
+    quizTimerBar.style.width = pct + '%';
+    if (secs <= 5) quizTimerBar.classList.add('danger');
+    else quizTimerBar.classList.remove('danger');
+  }
+
+  function handleTimeout() {
+    if (answered) return;
+    answered = true;
+
+    const item = activeQuiz[currentQ];
+    const allBtns = quizOptions.querySelectorAll('.quiz-option');
+    allBtns.forEach(b => b.disabled = true);
+    if (allBtns[item.answer]) allBtns[item.answer].classList.add('correct');
+    quizFeedback.textContent = T('quizTimeoutMsg');
+    playWrongSound();
+
+    setTimeout(() => {
+      currentQ++;
+      if (currentQ < activeQuiz.length) {
+        renderQuestion();
+      } else {
+        appState.quizScore = score;
+        appState.quizDone = true;
+        showScore();
+      }
+    }, 1200);
+  }
+
+  function startQuiz() {
+    activeQuiz = buildRandomQuiz();
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    appState.quizDone = false;
+    stopTimer();
+    stopFireworks();
+    quizScoreScreen.classList.remove('show');
+    quizZeroBoom.classList.remove('show');
+    quizCard.style.display = 'block';
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const item = activeQuiz[currentQ];
+    quizProgress.textContent = `${T('quizQuestionPrefix')} ${currentQ + 1} ${T('quizOf')} ${activeQuiz.length}`;
+    quizQuestion.textContent = item.q;
+    quizFeedback.textContent = '';
+    quizOptions.innerHTML = '';
+
+    item.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => selectOption(idx, btn));
+      quizOptions.appendChild(btn);
+    });
+
+    startTimer();
+  }
+
+  function selectOption(idx, btn) {
+    if (answered) return;
+    answered = true;
+    stopTimer();
+
+    const item = activeQuiz[currentQ];
+    const allBtns = quizOptions.querySelectorAll('.quiz-option');
+    allBtns.forEach(b => b.disabled = true);
+
+    if (idx === item.answer) {
+      btn.classList.add('correct');
+      score++;
+      quizFeedback.textContent = T('quizCorrect');
+      playCorrectSound();
+    } else {
+      btn.classList.add('wrong');
+      allBtns[item.answer].classList.add('correct');
+      quizFeedback.textContent = T('quizWrong');
+      playWrongSound();
+    }
+
+    setTimeout(() => {
+      currentQ++;
+      if (currentQ < activeQuiz.length) {
+        renderQuestion();
+      } else {
+        appState.quizScore = score;
+        appState.quizDone = true;
+        showScore();
+      }
+    }, 1200);
+  }
+
+  function showScore() {
+    const total = activeQuiz.length;
+
+    if (score === total) {
+      quizScoreScreen.classList.add('show');
+      scoreTitle.textContent = T('quizScoreTitle').toUpperCase();
+      scoreEmoji.textContent = '🏆🎉';
+      finalScore.textContent = `${score} / ${total}`;
+      scoreMsg.textContent = T('quizScoreMsgPerfect');
+      playWinSound();
+      playCelebrationSound();
+      createConfetti(quizScoreScreen);
+      startFireworks();
+      startMusicForPage('thanks');
+    } else if (score === 0) {
+      quizZeroBoom.classList.add('show');
+      playBoomSound();
+      createConfetti(quizZeroBoom);
+      startMusicForPage('thanks');
+    } else {
+      quizScoreScreen.classList.add('show');
+      scoreTitle.textContent = 'Quiz Complete!';
+      finalScore.textContent = `${score} / ${total}`;
+
+      if (score >= 4) {
+        scoreEmoji.textContent = '🌟';
+        scoreMsg.textContent = T('quizScoreMsgGreat');
+      } else if (score >= 3) {
+        scoreEmoji.textContent = '😊';
+        scoreMsg.textContent = T('quizScoreMsgGood');
+      } else {
+        scoreEmoji.textContent = '💪';
+        scoreMsg.textContent = T('quizScoreMsgLow');
+      }
+      playCelebrationSound();
+      createConfetti(quizScoreScreen);
+      startFireworks();
+      startMusicForPage('thanks');
+    }
+  }
+
+  goToPicBtn.addEventListener('click', () => {
+    stopTimer();
+    stopFireworks();
+    quizScoreScreen.classList.remove('show');
+    goToStep(3);
+  });
+
+  zeroTryAgainBtn.addEventListener('click', () => {
+    quizZeroBoom.classList.remove('show');
+    quizZeroBoom.querySelectorAll('.confetti').forEach(el => el.remove());
+    startQuiz();
+  });
+
+  zeroGoToPicBtn.addEventListener('click', () => {
+    quizZeroBoom.classList.remove('show');
+    quizZeroBoom.querySelectorAll('.confetti').forEach(el => el.remove());
+    goToStep(3);
+  });
+
+  /* ================= STEP 3: PIC ================= */
+  const picFriendName    = document.getElementById('picFriendName');
+  const chooseLibraryBtn = document.getElementById('chooseLibraryBtn');
+  const takePhotoBtn     = document.getElementById('takePhotoBtn');
+  const libraryInput     = document.getElementById('libraryInput');
+  const cameraInput      = document.getElementById('cameraInput');
+  const picPreview       = document.getElementById('picPreview');
+  const picControls      = document.getElementById('picControls');
+  const picTip           = document.getElementById('picTip');
+  const picLeftBtn       = document.getElementById('picLeftBtn');
+  const picRightBtn      = document.getElementById('picRightBtn');
+  const picUpBtn         = document.getElementById('picUpBtn');
+  const picDownBtn       = document.getElementById('picDownBtn');
+  const picCenterBtn     = document.getElementById('picCenterBtn');
+  const goodWordsText    = document.getElementById('goodWordsText');
+  const showGoodWordsBtn = document.getElementById('showGoodWordsBtn');
+  const goodWordsCard    = document.getElementById('goodWordsCard');
+  const gwName           = document.getElementById('gwName');
+  const gwPicBox         = document.getElementById('gwPicBox');
+  const gwText           = document.getElementById('gwText');
+  const goToResultsBtn   = document.getElementById('goToResultsBtn');
+
+  chooseLibraryBtn.addEventListener('click', () => { libraryInput.value = ''; libraryInput.click(); });
+  takePhotoBtn.addEventListener('click', () => { cameraInput.value = ''; cameraInput.click(); });
+
+  function loadPictureFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      appState.picDataURL = e.target.result;
+      appState.picPosX = 50;
+      appState.picPosY = 50;
+      picPreview.innerHTML = `<img src="${appState.picDataURL}" alt="Favorite pic with friend" draggable="false">`;
+      picPreview.classList.add('has-image');
+      picControls.classList.add('show');
+      picTip.classList.add('show');
+      applyPicPosition();
+      enablePicDrag();
+      playCelebrationSound();
+      showToast('Pic with your friend loaded! You can move it now 👆');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  libraryInput.addEventListener('change', () => loadPictureFile(libraryInput.files[0]));
+  cameraInput.addEventListener('change', () => loadPictureFile(cameraInput.files[0]));
+
+  function applyPicPosition() {
+    const img = picPreview.querySelector('img');
+    if (img) img.style.objectPosition = `${appState.picPosX}% ${appState.picPosY}%`;
+    const gwImg = gwPicBox.querySelector('img');
+    if (gwImg) gwImg.style.objectPosition = `${appState.picPosX}% ${appState.picPosY}%`;
+  }
+
+  function clampPos() {
+    appState.picPosX = Math.max(0, Math.min(100, appState.picPosX));
+    appState.picPosY = Math.max(0, Math.min(100, appState.picPosY));
+  }
+
+  function movePic(dx, dy) {
+    appState.picPosX += dx;
+    appState.picPosY += dy;
+    clampPos();
+    applyPicPosition();
+  }
+
+  function enablePicDrag() {
+    const img = picPreview.querySelector('img');
+    if (!img) return;
+    let dragging = false;
+    let startX = 0, startY = 0;
+    let startPosX = appState.picPosX, startPosY = appState.picPosY;
+
+    function onDown(e) {
+      dragging = true;
+      const p = e.touches ? e.touches[0] : e;
+      startX = p.clientX; startY = p.clientY;
+      startPosX = appState.picPosX; startPosY = appState.picPosY;
+      e.preventDefault();
+    }
+    function onMove(e) {
+      if (!dragging) return;
+      const p = e.touches ? e.touches[0] : e;
+      const dx = p.clientX - startX;
+      const dy = p.clientY - startY;
+      appState.picPosX = startPosX - dx * 0.25;
+      appState.picPosY = startPosY - dy * 0.25;
+      clampPos();
+      applyPicPosition();
+    }
+    function onUp() { dragging = false; }
+
+    img.addEventListener('pointerdown', onDown);
+    img.addEventListener('pointermove', onMove);
+    img.addEventListener('pointerup', onUp);
+    img.addEventListener('pointerleave', onUp);
+    img.addEventListener('touchstart', onDown, { passive: false });
+    img.addEventListener('touchmove', onMove, { passive: false });
+    img.addEventListener('touchend', onUp);
+  }
+
+  picLeftBtn.addEventListener('click', () => movePic(8, 0));
+  picRightBtn.addEventListener('click', () => movePic(-8, 0));
+  picUpBtn.addEventListener('click', () => movePic(0, 8));
+  picDownBtn.addEventListener('click', () => movePic(0, -8));
+  picCenterBtn.addEventListener('click', () => {
+    appState.picPosX = 50;
+    appState.picPosY = 50;
+    applyPicPosition();
+  });
+
+  showGoodWordsBtn.addEventListener('click', () => {
+    const name = picFriendName.value.trim();
+    const words = goodWordsText.value.trim();
+    if (!name) { showToast('Please enter your friend\'s name'); picFriendName.focus(); return; }
+    if (!appState.picDataURL) { showToast('Please put your favorite pic with your friend first'); return; }
+    if (!words) { showToast('Please write some good words'); goodWordsText.focus(); return; }
+
+    appState.picFriendName = name;
+    appState.goodWords = words;
+
+    gwName.textContent = name;
+    gwPicBox.innerHTML = `<img src="${appState.picDataURL}" alt="Favorite pic with friend" draggable="false">`;
+    gwText.textContent = words;
+    applyPicPosition();
+
+    goodWordsCard.classList.add('show');
+    goodWordsCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    playCelebrationSound();
+  });
+
+  goToResultsBtn.addEventListener('click', () => {
+    goToStep(4);
+    playCelebrationSound();
+  });
+
+  /* ================= STEP 4: RESULTS + THANK YOU ================= */
+  const summaryBox         = document.getElementById('summaryBox');
+  const generateResultsBtn = document.getElementById('generateResultsBtn');
+
+  function buildSummary() {
+    const r = [];
+    r.push(`
+      <div class="summary-row">
+        <div class="summary-label">🎁 Wish</div>
+        <div class="summary-value">
+          ${appState.friendName ? `<strong>To ${appState.friendName}:</strong> ${appState.wish}` : 'Not made yet'}
+        </div>
+      </div>
+    `);
+    r.push(`
+      <div class="summary-row">
+        <div class="summary-label">🎮 Friends Quiz Score</div>
+        <div class="summary-value">
+          ${appState.quizDone ? `<strong>${appState.quizScore} / ${appState.quizTotal}</strong>` : 'Not played yet'}
+        </div>
+      </div>
+    `);
+    r.push(`
+      <div class="summary-row">
+        <div class="summary-label">📸 Favorite Pic with Friend & Good Words</div>
+        <div class="summary-value">
+          ${appState.picFriendName ? `<strong>${appState.picFriendName}:</strong> ${appState.goodWords}` : 'Not added yet'}
+          ${appState.picDataURL ? `<div class="summary-pic"><img src="${appState.picDataURL}" alt="Favorite pic with friend" style="object-position:${appState.picPosX}% ${appState.picPosY}%"></div>` : ''}
+        </div>
+      </div>
+    `);
+    summaryBox.innerHTML = r.join('');
+  }
+
+  generateResultsBtn.addEventListener('click', () => {
+    buildSummary();
+    const passed = appState.quizDone && appState.quizScore >= 3;
+    if (!passed) {
+      boomOverlay.classList.add('show');
+      createConfetti(boomOverlay);
+      playBoomSound();
+      startMusicForPage('thanks');
+    } else {
+      showToast('Congratulations! You passed the friendship test! 🎉');
+      congratsPage.classList.add('show');
+      congratsName.textContent = appState.friendName || 'friend';
+      createConfetti(congratsPage);
+      playWinSound();
+      playCelebrationSound();
+      startMusicForPage('thanks');
+    }
+  });
+
+  /* ================= BOOM ================= */
+  const boomOverlay     = document.getElementById('boomOverlay');
+  const tryQuizAgainBtn = document.getElementById('tryQuizAgainBtn');
+  const goToShotBtn     = document.getElementById('goToShotBtn');
+
+  tryQuizAgainBtn.addEventListener('click', () => {
+    boomOverlay.classList.remove('show');
+    boomOverlay.querySelectorAll('.confetti').forEach(el => el.remove());
+    goToStep(2);
+  });
+
+  goToShotBtn.addEventListener('click', () => {
+    boomOverlay.classList.remove('show');
+    boomOverlay.querySelectorAll('.confetti').forEach(el => el.remove());
+    goToStep(5);
+  });
+
+  /* ================= STEP 5: SCREENSHOT CARD ================= */
+  const shotBrand          = document.getElementById('shotBrand');
+  const shotPic            = document.getElementById('shotPic');
+  const shotWishLine       = document.getElementById('shotWishLine');
+  const shotScoreLine      = document.getElementById('shotScoreLine');
+  const shotWordsLine      = document.getElementById('shotWordsLine');
+  const goToFinalStepBtn   = document.getElementById('goToFinalStepBtn');
+
+  function buildShotCard() {
+    const displayName = (appState.picFriendName || appState.friendName || 'MY FRIEND').toUpperCase();
+    shotBrand.textContent = displayName;
+
+    if (appState.picDataURL) {
+      shotPic.innerHTML = `<img src="${appState.picDataURL}" alt="Favorite pic with friend" style="object-position:${appState.picPosX}% ${appState.picPosY}%">`;
+    } else {
+      shotPic.textContent = T('shotPicEmpty');
+    }
+
+    if (appState.friendName && appState.wish) {
+      shotWishLine.innerHTML = `<strong>Wish for ${appState.friendName}:</strong> ${appState.wish}`;
+    } else {
+      shotWishLine.innerHTML = '<strong>Wish:</strong> Not made';
+    }
+
+    if (appState.quizDone) {
+      shotScoreLine.textContent = `🎮 Friendship Quiz Score: ${appState.quizScore} / ${appState.quizTotal}`;
+    } else {
+      shotScoreLine.textContent = '🎮 Friendship Quiz: Not played';
+    }
+
+    if (appState.picFriendName && appState.goodWords) {
+      shotWordsLine.innerHTML = `<strong>Good words for ${appState.picFriendName}:</strong> ${appState.goodWords}`;
+    } else {
+      shotWordsLine.innerHTML = '<strong>Good words:</strong> Not added';
+    }
+  }
+
+  goToFinalStepBtn.addEventListener('click', () => {
+    goToStep(6);
+    openFinalOverlay();
+  });
+
+  /* ================= STEP 6: MERGED CELEBRATION + EXIT ================= */
+  const finalPage          = document.getElementById('finalPage');
+  const openFinalOverlayBtn= document.getElementById('openFinalOverlayBtn');
+  const restartBtn         = document.getElementById('restartBtn');
+  const leaveBtn           = document.getElementById('leaveBtn');
+
+  function openFinalOverlay() {
+    finalPage.classList.add('show');
+    createConfetti(finalPage);
+    startCelebrationFireworks();
+    playWinSound();
+    playCelebrationSound();
+    playNoisySound();
+    startMusicForPage('celebrate');
+  }
+
+  openFinalOverlayBtn.addEventListener('click', openFinalOverlay);
+
+  function resetExperience() {
+    finalPage.classList.remove('show');
+    congratsPage.classList.remove('show');
+    quizScoreScreen.classList.remove('show');
+    quizZeroBoom.classList.remove('show');
+    boomOverlay.classList.remove('show');
+
+    stopTimer();
+    stopFireworks();
+    stopCelebrationFireworks();
+
+    appState.friendName = '';
+    appState.wish = '';
+    appState.quizScore = 0;
+    appState.quizDone = false;
+    appState.picFriendName = '';
+    appState.picDataURL = '';
+    appState.goodWords = '';
+    appState.picPosX = 50;
+    appState.picPosY = 50;
+
+    friendName.value = '';
+    wishText.value = '';
+    result.classList.remove('show');
+    picFriendName.value = '';
+    libraryInput.value = '';
+    cameraInput.value = '';
+    goodWordsText.value = '';
+    picPreview.innerHTML = T('picPreviewEmpty');
+    picPreview.classList.remove('has-image');
+    picControls.classList.remove('show');
+    picTip.classList.remove('show');
+    goodWordsCard.classList.remove('show');
+
+    goToStep(1);
+  }
+
+  restartBtn.addEventListener('click', resetExperience);
+
+  leaveBtn.addEventListener('click', () => {
+    window.close();
+    setTimeout(() => {
+      if (!document.hidden) showToast('Browser blocked closing — please close the tab manually.');
+    }, 300);
+  });
+
+  const step4CongratsNext = document.createElement('button');
+  step4CongratsNext.id = 'passToExitBtn';
+  step4CongratsNext.textContent = 'Next: Screenshot Card 📸';
+  step4CongratsNext.style.cssText = 'width:100%; padding:14px; border:none; border-radius:10px; background:linear-gradient(90deg,#ffd700,#ff8c00); color:#1a1a2e; font-weight:800; font-size:1rem; cursor:pointer; margin-top:10px;';
+  step4CongratsNext.style.display = 'none';
+  document.querySelector('#congratsPage .overlay-card').appendChild(step4CongratsNext);
+
+  const observer = new MutationObserver(() => {
+    if (congratsPage.classList.contains('show')) {
+      const score = appState.quizScore;
+      step4CongratsNext.style.display = (appState.quizDone && score >= 3) ? 'block' : 'none';
+    }
+  });
+  observer.observe(congratsPage, { attributes: true, attributeFilter: ['class'] });
+
+  step4CongratsNext.addEventListener('click', () => {
+    congratsPage.classList.remove('show');
+    congratsPage.querySelectorAll('.confetti').forEach(el => el.remove());
+    step4CongratsNext.style.display = 'none';
+    goToStep(5);
+  });
+
+  /* ================= FIREWORKS ================= */
+  function createFireworksEngine(canvasId, colors) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    let fireworks = [], particles = [];
+    let timer = null, anim = null, running = false;
+
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+
+    function launch() {
+      const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+      const targetY = Math.random() * (canvas.height * 0.45) + canvas.height * 0.08;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      fireworks.push({ x, y: canvas.height, targetY, vy: -(Math.random() * 4 + 7), color });
+    }
+
+    function explode(fw) {
+      const count = 60;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = Math.random() * 4 + 1.5;
+        particles.push({
+          x: fw.x, y: fw.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1, color: fw.color,
+          radius: Math.random() * 2 + 1.5
+        });
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgba(10, 8, 26, 0.25)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        fw.y += fw.vy;
+        fw.vy *= 0.985;
+        ctx.beginPath();
+        ctx.arc(fw.x, fw.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = fw.color;
+        ctx.fill();
+        if (fw.y <= fw.targetY || fw.vy >= -0.5) { explode(fw); fireworks.splice(i, 1); }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.vx *= 0.98;
+        p.vy *= 0.98;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      if (running) anim = requestAnimationFrame(draw);
+    }
+
+    function start() {
+      resize();
+      if (running) return;
+      running = true;
+      fireworks = []; particles = [];
+      ctx.fillStyle = 'rgba(10, 8, 26, 1)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      launch();
+      setTimeout(launch, 350);
+      setTimeout(launch, 700);
+      timer = setInterval(() => {
+        launch();
+        if (Math.random() > 0.5) setTimeout(launch, 200);
+      }, 600);
+      draw();
+    }
+
+    function stop() {
+      running = false;
+      clearInterval(timer);
+      if (anim) cancelAnimationFrame(anim);
+      fireworks = []; particles = [];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    return { start, stop };
+  }
+
+  const fireworkColors = ['#ffd700', '#ff6a00', '#ff4d4d', '#4dd2ff', '#7cff4d', '#ff66ff', '#ffffff'];
+
+  const quizFireworks        = createFireworksEngine('fireworksCanvas', fireworkColors);
+  const celebrationFireworks = createFireworksEngine('celebrationCanvas', fireworkColors);
+
+  function startFireworks()              { quizFireworks.start(); }
+  function stopFireworks()               { quizFireworks.stop(); quizScoreScreen.querySelectorAll('.confetti').forEach(el => el.remove()); }
+  function startCelebrationFireworks()   { celebrationFireworks.start(); }
+  function stopCelebrationFireworks()    { celebrationFireworks.stop(); finalPage.querySelectorAll('.confetti').forEach(el => el.remove()); }
+
+  /* INITIALIZE LANGUAGE */
+  applyLanguage();
+</script>
+
+</body>
+</html>
